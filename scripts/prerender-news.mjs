@@ -16,7 +16,7 @@ for (const [file, id, count] of [['index.html', 'newsMini', 3], ['news.html', 'n
   const pattern = /<!-- NEWS:START -->[\s\S]*?<!-- NEWS:END -->/;
   if (!pattern.test(html)) throw Error(`Missing news markers: ${file}`);
   html = html.replace(pattern, () => `<!-- NEWS:START -->\n${cards}\n<!-- NEWS:END -->`);
-  html = html.replace(/(<p class="last-update" id="lastUpdate">)[\s\S]*?(<\/p>)/, `$1最近更新：${context.NEWS[0].date} · 更早动态见官方号与群公告$2`);
+  html = html.replace(/(<p class="last-update" id="lastUpdate">)[\s\S]*?(<\/p>)/, `$1最近更新：${context.NEWS[0].date} · 更早动态见官方号$2`);
   await writeFile(destination, html);
 }
 console.log('News prerendered from news-data.js.');

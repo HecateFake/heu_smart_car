@@ -9,20 +9,18 @@
 
 ## 1. 准备服务器代码
 
-审核后将含本目录的仓库放到 /opt/heu_smart_car。如只使用本目录，也可以独立运行 Python 管理页；整站访客页和官网同步脚本来自仓库根目录。
+审核后将含本目录的仓库放到服务器上的部署目录。如只使用本目录，也可以独立运行 Python 管理页；整站访客页和官网同步脚本来自仓库根目录。
 
 ~~~sh
-cd /opt/heu_smart_car
+cd <部署目录>
 npm ci
 npm run build
-cd /opt/heu_smart_car/server/contest-watcher
+cd <部署目录>/server/contest-watcher
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin contest-watch
-sudo install -d -m 0700 -o contest-watch -g contest-watch /var/lib/contest-watch
 ~~~
 
-服务账户已存在则跳过 useradd。保持代码对服务账户只读。若部署路径或 Node 路径不同，修改单元的绝对路径；默认调用 /usr/bin/node。
+服务账户与数据目录的创建命令见私有文档《实验室网站部署私有说明-20261205.md》，该文档不进仓库。服务账户已存在则跳过创建；保持代码对服务账户只读。若部署路径或 Node 路径不同，修改单元的绝对路径；默认调用 /usr/bin/node。
 
 ## 2. 二选一：恢复旧数据／新建空库
 
@@ -51,7 +49,7 @@ sudo test ! -e /var/lib/contest-watch/watch.sqlite3 && \
 ## 3. 启动、验收与管理
 
 ~~~sh
-sudo install -m 0644 systemd/contest-watcher.service systemd/contest-visitor.service /etc/systemd/system/
+sudo install -m 0644 systemd/contest-watcher.service systemd/contest-visitor.service <systemd 单元目录>
 sudo systemctl daemon-reload
 sudo systemctl enable --now contest-watcher.service contest-visitor.service
 sudo systemctl status contest-watcher.service contest-visitor.service
@@ -71,14 +69,14 @@ ssh -N -L 8765:127.0.0.1:8765 -L 4175:127.0.0.1:4175 SERVER_USER@SERVER_HOST
 先让仓库管理员合并、部署 PR 并连接专用 Private Blob Store。先执行试跑以核对允许列表；此命令不上传：
 
 ~~~sh
-cd /opt/heu_smart_car
+cd <部署目录>
 npm run publish:watch -- --dry-run
 ~~~
 
-管理员在服务器创建权限 0700 的 /etc/contest-watch 目录和权限 0600 的 /etc/contest-watch/publisher.env，只在该文件中配置 WATCH_BLOB_READ_WRITE_TOKEN；不要把实际值提交或发送到聊天。旧服务器的同步须在本服务启动前停止。服务启动会立即尝试上传允许公开的存档，随后每分钟检查一次。
+管理员在服务器创建权限 0700 的凭据目录和权限 0600 的 publisher.env，只在该文件中配置 WATCH_BLOB_READ_WRITE_TOKEN；凭据文件的具体路径见私有文档《实验室网站部署私有说明-20261205.md》。不要把实际值提交或发送到聊天。旧服务器的同步须在本服务启动前停止。服务启动会立即尝试上传允许公开的存档，随后每分钟检查一次。
 
 ~~~sh
-sudo install -m 0644 server/contest-watcher/systemd/contest-publisher.service /etc/systemd/system/
+sudo install -m 0644 server/contest-watcher/systemd/contest-publisher.service <systemd 单元目录>
 sudo systemctl daemon-reload
 sudo systemctl enable --now contest-publisher.service
 sudo journalctl -u contest-publisher.service -n 30

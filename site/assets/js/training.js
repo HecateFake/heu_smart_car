@@ -130,7 +130,7 @@
     }).join('');
     box.innerHTML =
       '<div class="sec-head"><h2><small>SCHEDULE</small>培训日程与考核</h2>' +
-      '<p class="tip">具体时间以招新 QQ 群通知为准；考核在开放时段内到场，找值班学长验收。</p></div>' +
+      '<p class="tip">具体时间以当次通知为准；考核在开放时段内到场，由指导人员验收。</p></div>' +
       '<div class="sched-wrap"><table class="sched"><thead><tr>' +
       '<th>场次</th><th>主题</th><th>时间</th><th>材料</th><th>考核</th><th>负责人</th><th>状态</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';

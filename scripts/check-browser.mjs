@@ -82,8 +82,8 @@ try {
   const page = await context.newPage();
   await page.goto(`${origin}/training-sw.html`);
   const plan = await page.locator('#examPlan').innerText();
-  for (const text of ['61#2162', '11 月 9 日起', '此前不进行验收', '最多尝试 3 次', '暂记所在', '代码复查通过后确认', '个人面试', '11.7 V']) assert.ok(plan.includes(text), `Missing current rule: ${text}`);
-  assert.ok(!plan.includes('61#2155') && !plan.includes('本次考核没有面试'));
+  for (const text of ['实验室开放教室', '11 月 9 日起', '此前不进行验收', '最多尝试 3 次', '暂记所在', '代码复查通过后确认', '个人面试', '11.7 V']) assert.ok(plan.includes(text), `Missing current rule: ${text}`);
+  assert.ok(!plan.includes('61#2162') && !plan.includes('61#2155') && !plan.includes('本次考核没有面试'));
   await page.locator('#menuBtn').click();
   assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'), 'true');
   await page.locator('#mobileNav a[href="training.html"]').click();
