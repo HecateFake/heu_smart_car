@@ -83,6 +83,27 @@
 - 默认只监听 127.0.0.1，不修改防火墙。局域网共享时，可在运行访客命令前把环境变量 WATCH_VISITOR_BIND 设为这台电脑的局域网 IPv4；访问地址为该 IPv4 加端口 4175。可选 WATCH_VISITOR_HOSTS 是逗号分隔的确切 Host 值，不支持通配。
 - 若要跨网络访问，可另设 HTTPS 反向代理到 127.0.0.1:4175（改写 Host 为 127.0.0.1:4175，或者在 WATCH_VISITOR_HOSTS 中指定对外域名），不要转发 4173 或 8765。电脑需保持开机、联网，并运行抓取和访客两个进程。
 
+## 赛事追踪服务器部署（当前：hkvm）
+
+`server/contest-watcher/` 是 Linux 服务器版的抓取与管理服务（Python），`scripts/serve-watch.mjs --visitor` 是访客只读页（Node）。两者在 hkvm 上以 systemd 运行，访客页由 Caddy 反代到 `lab.heusmartcar.xyz`。完整审查结论、部署步骤与验证证据见 hk-vm 工作区的《赛事追踪部署-20261205.md》。
+
+| 项 | 开发者 README | hkvm 实际 |
+|---|---|---|
+| 代码目录 | `/opt/heu_smart_car` | `/data/contest-watch/app`（`origin/main` 检出），其中 `dist` 是指向 `/data/lab-site/current` 的符号链接 |
+| 数据目录 | `/var/lib/contest-watch` | `/data/contest-watch/data`（0700，`contest-watch:contest-watch`） |
+| Node | `/usr/bin/node` | `/usr/local/bin/node`（Node 20 LTS 官方 tarball，SHA-256 已校验） |
+| 访客监听地址 | `127.0.0.1:4175` | `172.18.0.1:4175`（`hk-new-api_edge` 网桥网关，仅容器网络可达，公网不可达） |
+| systemd 单元 | `server/contest-watcher/systemd/*.service` | `/etc/systemd/system/`，副本在 `/data/contest-watch/systemd/` |
+
+要点：
+
+- 启用 `contest-watcher.service`（8765，硬编码只监听 127.0.0.1）和 `contest-visitor.service`（4175）；`contest-publisher.service` 不启用，因为不用 Vercel Blob。
+- Caddy 的 `lab.heusmartcar.xyz` 块把 `/contest-watch.html` 与 `/__view/*` 反代到 `172.18.0.1:4175`，并把上游 Host 改写为 `127.0.0.1:4175`；其余路径仍走 `lab-site:80`。8765 绝不转发。
+- 主机防火墙（ufw）需要一条只对 `hk-new-api_edge` 网桥开放的 4175 规则，容器才能访问 `172.18.0.1:4175`；网桥重建后规则会失效（fail-closed）。
+- `/api/contest-feed` 仍返回 503：访客模式下的挂载段没有 `data-public-feed`，页面读的是 `/__view/api/watches`；静态构建的公网存档后端仍未启用。
+- 只更新站点内容时执行 `/data/lab-site/deploy.sh` 即可，访客页的 `dist` 会自动跟随 `current`；改动 `scripts/` 或 `server/contest-watcher/` 后需要在 `/data/contest-watch/app` 执行 `git pull --ff-only` 并重启两个单元。
+- 历史数据库通过 SCP 私下上传，校验 SHA-256 后 `install -m 0600`，不要放进 Git 或站点目录。Bark 由管理员在新管理页重新配置。
+
 ## 官网公网追踪：本机抓取、只读存档上传（已弃用：Vercel Blob）
 
 本节描述的 Vercel Blob 存档流程在 hkvm 部署下**尚未启用**：hkvm 上没有 Blob 凭证，也没有实现 info-hub 抓取器。当前 `/api/contest-feed` 由静态容器直接返回 `503 {"error":"赛事存档尚未同步。"}`。以下内容保留为后续接入存档后端时的设计参考，不要据此认为线上已有赛事数据。
