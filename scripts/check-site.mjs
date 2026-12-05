@@ -1,13 +1,15 @@
 // 导航一致性守卫：整站各页的壳导航（桌面 .jh-links / 移动 .jh-menu-panel）与页脚站内导航 href 序列必须完全一致。
 // 背景：v0.3 曾出现「training 页顶栏缺 Wiki 按钮」类漂移（批量脚本未匹配带 active 类的行），
 // 该检查并入构建链，页间漂移直接构建失败。
-// 重构第二步：全部页面都在顶部玻璃壳上，站内导航收敛为五个入口
-// （首页 / 关于 / 动态 / 培训 / 赛题追踪），中转站是跨站入口，只出现在次级位置和移动菜单。
-import { readFile } from 'node:fs/promises';
+// 重构第三步：站内只有 5 个入口页（首页 / 关于 / 动态 / 培训 / 赛题追踪）外加 /wiki/；
+// 硬件赛道已并入培训页，training-hw.html 等旧页不得再出现在 dist 里。
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
-const pages = ['index.html', 'about.html', 'news.html', 'training.html', 'training-hw.html', 'contest-watch.html', '404.html'];
+const pages = ['index.html', 'about.html', 'news.html', 'training.html', 'contest-watch.html', '404.html'];
+const ENTRY_PAGES = ['index.html', 'about.html', 'news.html', 'training.html', 'contest-watch.html'];
+const RETIRED = ['honors.html', 'showcase.html', 'training-sw.html', 'training-hw.html', 'recruit.html', 'legacy-nav'];
 const grab = (html, re) => {
   const m = html.match(re);
   return m ? [...m[0].matchAll(/href="([^"]+)"/g)].map(x => x[1]) : null;
@@ -21,6 +23,31 @@ const ENTRIES = ['/', '/about.html', '/news.html', '/training.html', '/contest-w
 const MOBILE_ENTRIES = [...ENTRIES, 'https://heusmartcar.xyz/'];
 const EXT = 'https://heusmartcar.xyz/';
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// 入口页守卫：dist 根目录只允许 5 个入口页 + 404.html，且没有已下线的页面/目录。
+const distTop = await readdir(path.join(root, 'dist'));
+for (const name of RETIRED) if (distTop.includes(name)) throw Error(`Retired page still in dist: ${name}`);
+const rootPages = distTop.filter(x => x.endsWith('.html')).sort();
+const expected = [...ENTRY_PAGES, '404.html'].sort();
+if (!eq(rootPages, expected)) throw Error(`dist entry pages: ${rootPages.join(',')} != ${expected.join(',')}`);
+if (!distTop.includes('wiki')) throw Error('Missing /wiki/ in dist');
+console.log(`Entry pages checked: ${ENTRY_PAGES.length} entries + /wiki/ (no retired pages).`);
+
+// 下线页面名不得再出现在任何 dist HTML 里（含注释与文本）。
+const htmlFiles = [];
+async function collect(dir = '') {
+  for (const entry of await readdir(path.join(root, 'dist', dir), { withFileTypes: true })) {
+    const relative = path.posix.join(dir, entry.name);
+    if (entry.isDirectory()) await collect(relative);
+    else if (entry.name.endsWith('.html')) htmlFiles.push(relative);
+  }
+}
+await collect();
+for (const relative of htmlFiles) {
+  const text = await readFile(path.join(root, 'dist', relative), 'utf8');
+  for (const name of RETIRED) if (text.includes(name)) throw Error(`Retired page referenced in ${relative}: ${name}`);
+}
+console.log(`No retired page references across ${htmlFiles.length} dist HTML files.`);
 
 const html = new Map();
 for (const p of pages) html.set(p, await readFile(path.join(root, 'dist', p), 'utf8'));

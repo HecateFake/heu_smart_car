@@ -22,7 +22,7 @@ var NEWS = [
   {
     date: '2026-10-16', tag: '培训', t: '硬件第二次培训（稳压模块）回放上线：验收定于 10 月 30–31 日',
     d: '第二次硬件培训聚焦稳压电源：BUCK / LDO 原理、选型与数据手册、PCB 布局与测试考核；讲义与回放已上线培训中心，集中验收 10 月 30、31 日进行。',
-    link: 'training-hw.html#schedule', linkText: '硬件日程'
+    link: 'training.html#hw-schedule', linkText: '硬件日程'
   },
   {
     date: '2026-10-15', tag: '培训', t: '软件第二次培训进行中：持久化菜单与姿态解算',

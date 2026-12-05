@@ -23,6 +23,9 @@ async function collect(dir = '') {
 }
 await collect();
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
+const retired = ['honors.html', 'showcase.html', 'training-sw.html', 'training-hw.html', 'recruit.html', 'legacy-nav'];
+for (const name of retired) assert.equal((await stat(path.join(root, name)).catch(() => null)), null, `Retired page still in dist: ${name}`);
+assert.deepEqual((await readdir(root)).filter(x => x.endsWith('.html')).sort(), ['404.html', 'about.html', 'contest-watch.html', 'index.html', 'news.html', 'training.html']);
 const server = http.createServer(async (req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   const file = path.resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));
@@ -45,18 +48,20 @@ try {
     page.on('response', response => { if (response.url().startsWith(origin) && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
     const ids = new Map();
     const links = [];
+    const overflows = [];
     for (const relative of pages) {
       await page.goto(`${origin}/${relative}`, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const dom = await page.evaluate(() => ({
         ids: [...document.querySelectorAll('[id]')].map(el => el.id),
         links: [...document.querySelectorAll('[href],[src],[poster],[data-lightbox]')].flatMap(el => ['href','src','poster','data-lightbox'].map(k => el.getAttribute(k)).filter(Boolean)),
-        overflow: document.documentElement.scrollWidth > innerWidth + 1
+        overflow: document.documentElement.scrollWidth - innerWidth
       }));
       ids.set(relative, new Set(dom.ids));
       for (const href of dom.links) links.push([relative, href]);
       if (!relative.startsWith('assets/')) {
-        assert.equal(dom.overflow, false, `Horizontal overflow: ${relative} @${width}`);
+        assert.ok(dom.overflow <= 0, `Horizontal overflow: ${relative} @${width} (${dom.overflow}px)`);
+        overflows.push({ page: relative, width, px: dom.overflow });
       }
       if (evidence && ['training.html', 'news.html', 'about.html', 'index.html'].includes(relative) && width !== 768) {
         // Reveal the sections as a reader scrolls before capturing the full page.
@@ -69,14 +74,13 @@ try {
       if (/^(data:|mailto:|tel:|javascript:|blob:)/i.test(href) || href.includes('${')) continue;
       const url = new URL(href, `${origin}/${relative}`);
       if (url.origin !== origin) { external.add(url.href); continue; }
-      if (url.pathname === '/training.html' && url.searchParams.get('track') === 'hw') url.pathname = '/training-hw.html';
       const file = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
       assert.ok((await stat(path.join(root, file)).catch(() => null))?.isFile(), `Broken rendered link: ${relative} → ${href}`);
       if (url.hash && file.endsWith('.html')) assert.ok(ids.get(file)?.has(decodeURIComponent(url.hash.slice(1))), `Missing rendered anchor: ${relative} → ${href}`);
       report.localLinks++;
     }
     assert.deepEqual(errors, [], `Browser errors @${width}`);
-    report.viewports.push({ width, pages: pages.length, errors: 0 });
+    report.viewports.push({ width, pages: pages.length, errors: 0, overflow: overflows });
     await context.close();
   }
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -108,9 +112,25 @@ try {
   assert.ok(await page.locator('#sections .vcard:not(.hide)').count() > 0);
   await page.locator('.chip[data-cat="pc"]').click();
   assert.equal(await page.locator('.chip[data-cat="pc"]').getAttribute('aria-pressed'), 'true');
+  // 硬件赛道已并入培训页：?track=hw 不再跳转，落在页内硬件板块
   await page.goto(`${origin}/training.html?track=hw#cat-basics`);
-  await page.waitForURL('**/training-hw.html#cat-basics');
+  assert.equal(new URL(page.url()).pathname, '/training.html');
   assert.equal(await page.locator('#cat-basics').count(), 1);
+  assert.equal(await page.locator('#hw-track [data-role="sections"] .cat-section').count(), 5);
+  assert.ok((await page.locator('#hw-roadmap').innerText()).includes('认识元器件'));
+  assert.ok(await page.locator('#hw-schedule a[href="assets/docs/hw-training-1.pdf"]').count() > 0, '硬件第一次讲义链接缺失');
+  assert.ok(await page.locator('#hw-schedule a[href="assets/docs/hw-training-2.html"]').count() > 0, '硬件第二次讲义链接缺失');
+  assert.ok(await page.locator('#docs a[href="assets/docs/hw-training-1.pdf"]').count() > 0, '讲义中心缺硬件讲义');
+  assert.ok(await page.locator('#docs a[href="assets/docs/hw-training-2.html"]').count() > 0, '讲义中心缺硬件讲义');
+  // 两个资源库各自筛选，互不影响
+  await page.locator('#hw-q').fill('不存在的硬件资源');
+  assert.equal(await page.locator('#hw-sections .vcard:not(.hide)').count(), 0);
+  assert.ok(await page.locator('#sections .vcard:not(.hide)').count() > 0);
+  await page.locator('#hw-q').fill('');
+  assert.ok(await page.locator('#hw-sections .vcard:not(.hide)').count() > 0);
+  await page.goto(`${origin}/training.html?track=hw`);
+  assert.equal(new URL(page.url()).pathname, '/training.html');
+  assert.equal(await page.locator('.jh-nav .jh-links a').count(), 5);
   await context.close();
   const noJS = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await noJS.newPage();
@@ -128,7 +148,7 @@ try {
   assert.equal(await staticPage.locator('.jh-nav .jh-links a').count(), 5);
   assert.deepEqual(await staticPage.locator('.hero-stats b').allInnerTexts(), ['2006', '20 年', '8 支', '30 人次']);
   await noJS.close();
-  report.checks.push('current exam rules', 'mobile menu', 'lecture links', 'persistent check-in', 'search and filters', 'legacy track redirect', 'news without JavaScript', 'shell nav and real stats without JavaScript');
+  report.checks.push('current exam rules', 'mobile menu', 'lecture links', 'persistent check-in', 'search and filters', 'hardware track merged into training page', 'news without JavaScript', 'shell nav and real stats without JavaScript');
   report.externalLinks = [...external].sort();
   if (evidence) await writeFile(path.join(evidence, 'browser-report.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ viewports: report.viewports, localLinks: report.localLinks, externalLinks: external.size, checks: report.checks }, null, 2));

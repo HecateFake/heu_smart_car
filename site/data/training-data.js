@@ -346,7 +346,7 @@ var CURRENT = {
       "tag": "HW",
       "accent": "#4fd6ff",
       "info": "第一、二次讲义与回放已上线；后续安排以当期通知为准",
-      "href": "training-hw.html#schedule",
+      "href": "training.html#hw-schedule",
       "linkText": "硬件日程"
     }
   ],

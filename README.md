@@ -1,6 +1,6 @@
 # 济海追风 Wiki 维护说明
 
-网站首页为实验室官网（源文件在 `site/`），站内收敛为五个入口：首页 `/`、关于 `/about.html`、动态 `/news.html`（新闻 + 荣誉 + 成果沉淀）、培训 `/training.html`（软件赛道 + 讲义中心 + 考核安排 + Wiki 入口）与赛题追踪 `/contest-watch.html`；硬件赛道保留为培训下的子页 `/training-hw.html`。原硬件学习导航单页已下线，不再生成。Wiki 由 `content/wiki/` 内的 Markdown 文档生成。`recruitment`、`hardware`、`lab` 分别对应招新进度、硬件公告和实验室须知。
+网站首页为实验室官网（源文件在 `site/`），站内收敛为五个入口：首页 `/`、关于 `/about.html`、动态 `/news.html`（新闻 + 荣誉 + 成果沉淀）、培训 `/training.html`（软件赛道 + 硬件赛道 + 讲义中心 + 考核安排 + Wiki 入口）与赛题追踪 `/contest-watch.html`；硬件赛道已并入培训页，页内锚点为 `#hw-track` / `#hw-roadmap` / `#hw-schedule` / `#hw-library`。原硬件学习导航单页已下线，不再生成。Wiki 由 `content/wiki/` 内的 Markdown 文档生成。`recruitment`、`hardware`、`lab` 分别对应招新进度、硬件公告和实验室须知。
 
 ## 本地预览
 

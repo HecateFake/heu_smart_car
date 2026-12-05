@@ -28,5 +28,5 @@ stage: 第四次软件培训 · 开放调试中
 ## 现在可以做什么
 
 - 到[讲义中心](/training.html#docs-section)查阅第一至四次软件材料及已确认的回放；新增录播关注官方号。
-- 到[软件赛道](/training.html)复习闭环控制与视觉循迹，到[硬件赛道](/training-hw.html#roadmap)学习元器件、焊接和 PCB。
+- 到[软件赛道](/training.html)复习闭环控制与视觉循迹，到[硬件赛道](/training.html#hw-roadmap)学习元器件、焊接和 PCB。
 - 了解[实验室与各组别方向](/about.html)；参观或到访的预约方式以当期通知为准。

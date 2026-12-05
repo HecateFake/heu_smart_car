@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="济海追风培训中心：软件赛道学习路线、日程、考核安排、术语速查与资源库，共享讲义中心，以及硬件赛道与社团 Wiki 入口。">
+<meta name="description" content="济海追风培训中心：软件赛道与硬件赛道的学习路线、日程、考核安排、术语速查与资源库，共享讲义中心，以及社团 Wiki 入口。">
 <meta property="og:title" content="培训中心 · 济海追风智能汽车实验室">
-<meta property="og:description" content="软件培训路线、讲义中心、考核安排与学习资源库。">
+<meta property="og:description" content="软件与硬件培训路线、讲义中心、考核安排与学习资源库。">
 <meta property="og:image" content="assets/img/club-logo.png">
 <title>培训中心 · 济海追风智能汽车实验室</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
@@ -14,15 +14,8 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/shell.css">
 <script src="assets/js/shell.js"></script>
-<script>
-/* 旧链接兼容：training.html?track=hw → 硬件赛道页（软件赛道已并入本页） */
-(function () {
-  var m = location.search.match(/track=(hw)/);
-  if (m) location.replace('training-hw.html' + location.hash);
-})();
-</script>
 </head>
-<body data-track="sw">
+<body>
 
 <!-- ================= 背景层（最慢的一层视差） ================= -->
 <div class="jh-bg" aria-hidden="true"><div class="jh-ribbon"><i></i><i></i><i></i></div></div>
@@ -57,7 +50,7 @@
 <section class="page-head">
   <div class="hero-badge"><i></i>软件 · 硬件 双赛道</div>
   <h1>培训<em>中心</em></h1>
-  <p class="sub">软件赛道就在本页：四次培训路线、日程、考核安排、术语速查与资源库；讲义中心与硬件赛道入口也在这一页。</p>
+  <p class="sub">软件赛道与硬件赛道都在本页：学习路线、日程、考核安排、术语速查与两个资源库；讲义中心、社团 Wiki 与赛事追踪入口也在这一页。</p>
   <div class="hero-stats" id="globalStats" style="justify-content:center;margin:30px auto 0;width:fit-content"></div>
 </section>
 
@@ -81,9 +74,9 @@
           <li>31 条软件资源：课程、工具链、刷题、社区、AI 助教。</li>
         </ul>
       </a>
-      <a class="exam-card tilt" href="training-hw.html" style="border-color:rgba(79,214,255,.45);background:linear-gradient(180deg,rgba(79,214,255,.08),rgba(79,214,255,.02));display:block">
+      <a class="exam-card tilt" href="#hw-track" style="border-color:rgba(79,214,255,.45);background:linear-gradient(180deg,rgba(79,214,255,.08),rgba(79,214,255,.02));display:block">
         <span class="ex-session" style="color:#7cc4ff">HARDWARE · 动手入门</span>
-        <h3>硬件赛道 →</h3>
+        <h3>硬件赛道 ↓</h3>
         <ul>
           <li>四步路线：认识元器件 → 练好焊接 → 画出你的板子 → 找到方向；</li>
           <li>焊接安全规范与仪器使用支线；</li>
@@ -95,78 +88,125 @@
 
   <!-- 页内快速导航 -->
   <nav class="sub-nav" aria-label="页内快速导航">
-    <a href="#roadmap">学习路线</a>
-    <a href="#schedule">日程与材料</a>
+    <a href="#roadmap">软件路线</a>
+    <a href="#schedule">软件日程</a>
     <a href="#exam-plan">考核安排</a>
     <a href="#exams">考核专区</a>
     <a href="#gloss">术语速查</a>
-    <a href="#library">资源库</a>
+    <a href="#library">软件资源库</a>
+    <a href="#hw-track">硬件赛道</a>
+    <a href="#hw-roadmap">硬件路线</a>
+    <a href="#hw-schedule">硬件日程</a>
+    <a href="#hw-library">硬件资源库</a>
     <a href="#docs-section">讲义与回放</a>
     <a class="out" href="/wiki/">社团 Wiki ↗</a>
   </nav>
 
-  <!-- 学习路线 -->
-  <section class="sec rv" id="roadmap" style="scroll-margin-top:118px"></section>
+  <!-- ================= 软件赛道 ================= -->
+  <div data-track-block="sw">
 
-  <!-- 培训日程 -->
-  <section class="sec rv" id="schedule" style="scroll-margin-top:118px"></section>
+    <!-- 学习路线 -->
+    <section class="sec rv" id="roadmap" data-role="roadmap" style="scroll-margin-top:118px"></section>
 
-  <!-- 考核安排（数据驱动，见 training-data.js 的 EXAM_ROUND） -->
-  <section class="sec rv" id="exam-plan" style="scroll-margin-top:118px">
-    <div class="sec-head">
-      <h2><small>EXAM PLAN</small>考核安排</h2>
-      <p class="tip">第四次视觉循迹 · 开放调试与验收安排以当期通知为准。</p>
-    </div>
-    <div id="examPlan"></div>
-  </section>
+    <!-- 培训日程 -->
+    <section class="sec rv" id="schedule" data-role="schedule" style="scroll-margin-top:118px"></section>
 
-  <!-- 考核专区 -->
-  <section class="sec rv" id="exams" style="scroll-margin-top:118px">
-    <div class="sec-head">
-      <h2><small>EXAMS</small>考核专区</h2>
-      <p class="tip">考核开放时段与验收安排以当期通知为准。</p>
-    </div>
-    <div class="exam-grid" data-s3d id="examGrid"></div>
-    <p class="exam-note">第一至三次为历史任务；第四次视觉循迹规则见上方「考核安排」，开放时间与验收时段以当期通知为准。</p>
-  </section>
+    <!-- 考核安排（数据驱动，见 training-data.js 的 EXAM_ROUND） -->
+    <section class="sec rv" id="exam-plan" style="scroll-margin-top:118px">
+      <div class="sec-head">
+        <h2><small>EXAM PLAN</small>考核安排</h2>
+        <p class="tip">第四次视觉循迹 · 开放调试与验收安排以当期通知为准。</p>
+      </div>
+      <div id="examPlan"></div>
+    </section>
 
-  <!-- 术语速查 -->
-  <section class="sec rv" id="gloss" style="scroll-margin-top:118px">
-    <div class="sec-head">
-      <h2><small>GLOSSARY</small>术语速查</h2>
-      <p class="tip">讲义里的名词解释汇总，卡住时回来查一眼。</p>
-    </div>
-    <div class="gloss-toolbar">
-      <label class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="glossSearch" type="text" placeholder="搜索术语，如「PWM」「烧录」" aria-label="搜索术语">
-      </label>
-      <span class="gloss-count" id="glossCount"></span>
-    </div>
-    <div class="gloss-grid" data-s3d id="glossGrid"></div>
-  </section>
+    <!-- 考核专区 -->
+    <section class="sec rv" id="exams" style="scroll-margin-top:118px">
+      <div class="sec-head">
+        <h2><small>EXAMS</small>考核专区</h2>
+        <p class="tip">考核开放时段与验收安排以当期通知为准。</p>
+      </div>
+      <div class="exam-grid" data-s3d id="examGrid"></div>
+      <p class="exam-note">第一至三次为历史任务；第四次视觉循迹规则见上方「考核安排」，开放时间与验收时段以当期通知为准。</p>
+    </section>
 
-  <!-- 资源库 -->
-  <section class="sec" id="library" style="scroll-margin-top:150px">
-    <div class="sec-head">
-      <h2><small>LIBRARY</small>软件资源库</h2>
-      <p class="tip">按分类筛选或搜索；卡片右上角对勾可标记「已学」，进度只保存在你的浏览器本地。</p>
+    <!-- 术语速查 -->
+    <section class="sec rv" id="gloss" style="scroll-margin-top:118px">
+      <div class="sec-head">
+        <h2><small>GLOSSARY</small>术语速查</h2>
+        <p class="tip">讲义里的名词解释汇总，卡住时回来查一眼。</p>
+      </div>
+      <div class="gloss-toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="glossSearch" type="text" placeholder="搜索术语，如「PWM」「烧录」" aria-label="搜索术语">
+        </label>
+        <span class="gloss-count" id="glossCount"></span>
+      </div>
+      <div class="gloss-grid" data-s3d id="glossGrid"></div>
+    </section>
+
+    <!-- 资源库 -->
+    <section class="sec" id="library" style="scroll-margin-top:150px">
+      <div class="sec-head">
+        <h2><small>LIBRARY</small>软件资源库</h2>
+        <p class="tip">按分类筛选或搜索；卡片右上角对勾可标记「已学」，进度只保存在你的浏览器本地。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips" data-role="chips" role="group" aria-label="软件资源分类筛选"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="q" data-role="q" type="text" placeholder="搜索资源 / 关键词，按 / 键快速聚焦" aria-label="搜索软件资源">
+        </label>
+        <span class="count" id="trackProg" data-role="trackProg"></span>
+        <span class="count" id="count" data-role="count"></span>
+      </div>
+      <div id="sections" data-role="sections"></div>
+      <div class="empty" id="empty" data-role="empty" hidden>
+        <b>没有找到相关内容</b>
+        换个关键词试试，或点击「全部」清除分类筛选。
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= 硬件赛道 ================= -->
+  <div data-track-block="hw" id="hw-track" style="scroll-margin-top:118px">
+
+    <div class="sec-head" style="margin-top:34px">
+      <h2><small>HARDWARE TRACK</small>硬件赛道</h2>
+      <p class="tip">四步走完硬件基本功：认识元器件、练好焊接、画出你的板子、找到你的方向。安全第一，先看规范再上电。</p>
     </div>
-    <div class="toolbar">
-      <div class="chips" id="chips" role="group" aria-label="资源分类筛选"></div>
-      <label class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="q" type="text" placeholder="搜索资源 / 关键词，按 / 键快速聚焦" aria-label="搜索资源">
-      </label>
-      <span class="count" id="trackProg"></span>
-      <span class="count" id="count"></span>
-    </div>
-    <div id="sections"></div>
-    <div class="empty" id="empty" hidden>
-      <b>没有找到相关内容</b>
-      换个关键词试试，或点击「全部」清除分类筛选。
-    </div>
-  </section>
+
+    <!-- 学习路线 -->
+    <section class="sec rv" id="hw-roadmap" data-role="roadmap" style="scroll-margin-top:118px"></section>
+
+    <!-- 培训日程 -->
+    <section class="sec rv" id="hw-schedule" data-role="schedule" style="scroll-margin-top:118px"></section>
+
+    <!-- 资源库 -->
+    <section class="sec" id="hw-library" style="scroll-margin-top:150px">
+      <div class="sec-head">
+        <h2><small>LIBRARY</small>硬件资源库</h2>
+        <p class="tip">按分类筛选或搜索；带「占位」角标的条目为相关主题的搜索链接；卡片对勾可标记「已学」（仅本机保存）。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="hw-chips" data-role="chips" role="group" aria-label="硬件资源分类筛选"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="hw-q" data-role="q" type="text" placeholder="搜索资源 / 关键词，按 / 键快速聚焦" aria-label="搜索硬件资源">
+        </label>
+        <span class="count" id="hw-trackProg" data-role="trackProg"></span>
+        <span class="count" id="hw-count" data-role="count"></span>
+      </div>
+      <div id="hw-sections" data-role="sections"></div>
+      <div class="empty" id="hw-empty" data-role="empty" hidden>
+        <b>没有找到相关内容</b>
+        换个关键词试试，或点击「全部」清除分类筛选。
+      </div>
+    </section>
+
+  </div>
 
   <!-- 讲义中心 -->
   <section class="sec rv" id="docs-section" style="scroll-margin-top:118px">
