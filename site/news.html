@@ -1,62 +1,235 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-shell="lab">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="济海追风智能汽车实验室新闻动态：参赛获奖、培训开班与活动参展的最新消息。">
+<meta name="description" content="济海追风智能汽车实验室动态：新闻、获奖荣誉与技术成果沉淀（技术报告全文、比赛实录与自制视频）。">
 <meta property="og:title" content="新闻动态 · 济海追风智能汽车实验室">
-<meta property="og:description" content="参赛获奖、培训开班与活动参展的最新消息。">
+<meta property="og:description" content="新闻、获奖荣誉与技术成果沉淀。">
 <meta property="og:image" content="assets/img/club-logo.png">
 <title>新闻动态 · 济海追风智能汽车实验室</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/shell.css">
+<script src="assets/js/shell.js"></script>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">
-      <img src="assets/img/club-logo.svg" alt="济海追风标志">
-      <div class="brand-text"><strong>济海追风</strong><span>智能汽车实验室</span></div>
-    </a>
-    <nav class="topnav" aria-label="主导航">
-      <a href="index.html">首页</a>
-      <a href="about.html">关于</a>
-      <a href="news.html" class="active">动态</a>
-      <a href="honors.html">荣誉</a>
-      <a href="showcase.html">成果</a>
-      <a href="training.html">培训</a>
-      <a href="/wiki/">社团 Wiki</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-  </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
-    <a href="index.html">首页</a>
-    <a href="about.html">关于实验室</a>
-    <a href="news.html" class="active">新闻动态</a>
-    <a href="honors.html">获奖荣誉</a>
-    <a href="showcase.html">成果沉淀</a>
-    <a href="training.html">培训中心</a>
-    <a href="/wiki/">社团 Wiki</a>
+<!-- ================= 背景层（最慢的一层视差） ================= -->
+<div class="jh-bg" aria-hidden="true"><div class="jh-ribbon"><i></i><i></i><i></i></div></div>
+
+<!-- ================= 顶部玻璃壳 ================= -->
+<header class="jh-nav" data-busy="false">
+  <a class="jh-brand" href="/" aria-label="济海追风智能汽车实验室首页">
+    <img src="assets/img/club-logo.svg" alt="济海追风">
+    <em>智能汽车实验室</em>
+  </a>
+  <nav class="jh-links" aria-label="站内导航">
+    <a href="/">首页</a>
+    <a href="/about.html">关于</a>
+    <a href="/news.html" aria-current="page">动态</a>
+    <a href="/training.html">培训</a>
+    <a href="/contest-watch.html">赛题追踪</a>
   </nav>
+  <a class="jh-ext" href="https://heusmartcar.xyz/">中转站<span aria-hidden="true">↗</span></a>
+  <details class="jh-menu">
+    <summary class="jh-menu-toggle" aria-label="打开导航菜单" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <nav class="jh-menu-panel" aria-label="移动导航">
+      <a href="/">首页</a>
+      <a href="/about.html">关于</a>
+      <a href="/news.html" aria-current="page">动态</a>
+      <a href="/training.html">培训</a>
+      <a href="/contest-watch.html">赛题追踪</a>
+      <a href="https://heusmartcar.xyz/">中转站 ↗</a>
+    </nav>
+  </details>
 </header>
 
 <section class="page-head">
-  <div class="hero-badge"><i></i>NEWS</div>
+  <div class="hero-badge"><i></i>NEWS · HONORS · OUTCOMES</div>
   <h1>新闻<em>动态</em></h1>
-  <p class="sub">实验室最近在做什么：参赛、培训与活动，都记在这里。</p>
+  <p class="sub">实验室最近在做什么：参赛、培训与活动，都记在这里；同一页还有历届获奖荣誉与留下来的技术成果。</p>
 </section>
 
 <main class="wrap">
-  <section class="sec rv" style="padding-bottom:30px">
+
+  <!-- 新闻 -->
+  <section class="sec rv" id="news">
+    <div class="sec-head">
+      <h2><small>NEWS</small>新闻动态<span class="idx">01</span></h2>
+      <p class="tip">按事件日期倒序；更早动态见官方号。</p>
+    </div>
     <div class="news-list" data-s3d id="newsList">
       <!-- NEWS:START -->
       <!-- NEWS:END -->
     </div>
     <p class="last-update" id="lastUpdate">最近更新：2026-11-05 · 更早动态见官方号</p>
   </section>
+
+  <!-- 获奖荣誉 -->
+  <section class="sec rv" id="honors">
+    <div class="sec-head">
+      <h2><small>HONORS</small>获奖荣誉<span class="idx">02</span></h2>
+      <p class="tip">二十年赛道生涯的成绩单，按届整理、持续补充；只列队伍与奖项，不列个人姓名。</p>
+    </div>
+
+    <h3 class="sub-head">第 21 届全国大学生智能汽车竞赛（2026）</h3>
+    <p class="tip">8 支队伍获奖，其中 7 支获全国奖项；1 队同时获得嘉立创卓越工程奖。</p>
+    <div class="sched-wrap">
+      <table class="sched">
+        <thead>
+          <tr><th>队伍</th><th>竞赛组别</th><th>获奖等级</th><th>名次</th><th>其他奖项</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="队伍"><b>济海追风 1 队</b></td><td data-label="组别">飞跃雷区组</td><td data-label="奖项">全国一等奖</td><td data-label="名次">全国第二名</td><td data-label="其他奖项">嘉立创卓越工程奖</td></tr>
+          <tr><td data-label="队伍"><b>济海追风 6 队</b></td><td data-label="组别">飞檐走壁组</td><td data-label="奖项">全国一等奖</td><td data-label="名次">全国第十五名</td><td data-label="其他奖项">—</td></tr>
+          <tr><td data-label="队伍"><b>济海追风 5 队</b></td><td data-label="组别">人工智能模型组</td><td data-label="奖项">全国一等奖</td><td data-label="名次">B 组第九名</td><td data-label="其他奖项">—</td></tr>
+          <tr><td data-label="队伍"><b>济海追风 2 队</b></td><td data-label="组别">轮腿穿越组</td><td data-label="奖项">全国二等奖</td><td data-label="名次">全国第二十九名</td><td data-label="其他奖项">—</td></tr>
+          <tr><td data-label="队伍"><b>济海追风 7 队</b></td><td data-label="组别">单车定向组</td><td data-label="奖项">全国二等奖</td><td data-label="名次">全国第三十名</td><td data-label="其他奖项">—</td></tr>
+          <tr><td data-label="队伍"><b>济海追风 3 队</b></td><td data-label="组别">蚂蚁搬家组</td><td data-label="奖项">全国二等奖</td><td data-label="名次">全国第四十五名</td><td data-label="其他奖项">—</td></tr>
+          <tr><td data-label="队伍"><b>济海追风 8 队</b></td><td data-label="组别">卡丁快跑组</td><td data-label="奖项">全国三等奖</td><td data-label="名次">全国第四十七名</td><td data-label="其他奖项">—</td></tr>
+          <tr><td data-label="队伍"><b>济海追风 9 队</b></td><td data-label="组别">人工智能视觉组</td><td data-label="奖项">省二等奖</td><td data-label="名次">省第八名</td><td data-label="其他奖项">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="honor-note">获奖人数合计 30 人次（全国一等奖 12 人次、全国二等奖 10 人次、全国三等奖 4 人次、省二等奖 4 人次）。获奖证书原件存于实验室，欢迎到访查验。</p>
+
+    <h3 class="sub-head">往届成绩</h3>
+    <p class="tip">按届补录中；已核实的里程碑先列在这里。</p>
+    <ol class="timeline" data-s3d>
+      <li>
+        <span class="tl-year">2025 · 20TH</span>
+        <b>第 20 届 · 已核实成绩</b>
+        <p>独轮信标组获全国总决赛二等奖；工程代码已归档实验室内部仓库，系统作为校「科创展台」成果展出。</p>
+        <p>气垫越野组全国一等奖（第二名）、平衡轮腿组全国一等奖（第五名）、缩微光电组全国一等奖、双车跟随组全国二等奖。以上成绩均有团队证书佐证；其余分赛区成绩继续整理。</p>
+      </li>
+      <li>
+        <span class="tl-year">2006–2024</span>
+        <b>第 1–19 届 · 待补录</b>
+        <p>二十年连续参赛的历届成绩正在按档案整理补录，欢迎老队员提供证书与照片线索。</p>
+      </li>
+    </ol>
+
+    <h3 class="sub-head">赛场切片</h3>
+    <p class="tip">荣誉背后的现场，点击放大。</p>
+    <div class="gallery" data-s3d>
+      <figure class="g-item"><img src="assets/img/gallery/gallery-race-0.jpg" alt="东北赛区竞赛现场发车准备" loading="lazy" data-lightbox="assets/img/gallery/gallery-race-0.jpg"><figcaption>东北赛区 · 发车准备</figcaption></figure>
+      <figure class="g-item"><img src="assets/img/gallery/gallery-race-1.jpg" alt="东北赛区竞赛现场冲线" loading="lazy" data-lightbox="assets/img/gallery/gallery-race-1.jpg"><figcaption>东北赛区 · 冲线瞬间</figcaption></figure>
+      <figure class="g-item"><img src="assets/img/gallery/gallery-feiyan-debug.jpg" alt="赛前调试场地" loading="lazy" data-lightbox="assets/img/gallery/gallery-feiyan-debug.jpg"><figcaption>赛前调试 · P 房日常</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 成果沉淀 -->
+  <section class="sec rv" id="outcomes">
+    <div class="sec-head">
+      <h2><small>OUTCOMES</small>成果沉淀<span class="idx">03</span></h2>
+      <p class="tip">比赛会结束，留下来的东西不会：技术方案、工程代码与踩坑经验，都开放给后来者。</p>
+    </div>
+
+    <h3 class="sub-head">竞赛速览</h3>
+    <p class="tip">三步看懂比赛，再决定怎么上车。</p>
+    <div class="team-grid" data-s3d style="grid-template-columns:repeat(3,1fr)">
+      <a class="team-card tilt" href="#cat-race" style="display:block">
+        <span class="tc-no">STEP 1</span><b>赛事总览</b>
+        <span>全国大学生智能汽车竞赛：竞速类与综合创意类两大类；竞速类按缩微赛道、室内赛道、室外赛道三个子类设组；晋级路径为校内选拔 → 分赛区 → 全国赛。</span>
+      </a>
+      <a class="team-card tilt" href="about.html#groups" style="display:block">
+        <span class="tc-no">STEP 2</span><b>组别选择</b>
+        <span>八个组别方向：从飞跃雷区、飞檐走壁、轮腿穿越到人工智能模型——看各组任务特点，找到最适合自己的那个。</span>
+      </a>
+      <a class="team-card tilt" href="#reports" style="display:block">
+        <span class="tc-no">STEP 3</span><b>看真东西</b>
+        <span>7 支队伍全国总决赛技术报告全文——看看一辆能跑的车，里面到底长什么样。</span>
+      </a>
+    </div>
+
+    <h3 class="sub-head">研究方向</h3>
+    <p class="tip">以竞赛组别为载体的八个工程方向。</p>
+    <div class="team-grid">
+      <div class="team-card"><span class="tc-no">01</span><b>室外综合任务</b><span>飞跃雷区：目标识别、路径规划与搬运放置的整车集成。</span></div>
+      <div class="team-card"><span class="tc-no">02</span><b>爬壁结构与姿态控制</b><span>飞檐走壁：吸附爬壁机构与高速姿态稳定。</span></div>
+      <div class="team-card"><span class="tc-no">03</span><b>轮腿复合越障</b><span>轮腿穿越：变形结构通过性与平衡控制。</span></div>
+      <div class="team-card"><span class="tc-no">04</span><b>极速竞速</b><span>卡丁快跑：动力、操控与赛道速度的极限平衡。</span></div>
+      <div class="team-card"><span class="tc-no">05</span><b>搬运与精准放置</b><span>蚂蚁搬家：定位精度与作业稳定性。</span></div>
+      <div class="team-card"><span class="tc-no">06</span><b>端到端 AI 驾驶</b><span>人工智能模型：模型决策替代手写规则。</span></div>
+      <div class="team-card"><span class="tc-no">07</span><b>自平衡平台</b><span>独轮/单车：欠驱动系统的姿态闭环控制。</span></div>
+      <div class="team-card"><span class="tc-no">08</span><b>视觉感知与跟踪</b><span>人工智能视觉：目标识别、跟踪与伺服。</span></div>
+    </div>
+
+    <!-- 技术报告 -->
+    <div id="reports" style="scroll-margin-top:150px">
+      <h3 class="sub-head">技术报告全文（第 21 届国赛）</h3>
+      <p class="tip">七支队伍的全国总决赛技术报告，含方案设计、算法推导与调试记录；支持在线预览与下载。</p>
+      <div class="report-grid" data-s3d>
+        <article class="report-card">
+          <div class="rc-top"><span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>1 队 · 飞跃雷区</b></div>
+          <span>室外综合任务整车方案：多核流水线、共享邮箱通信与任务调度。</span>
+          <span class="doc-actions"><a class="view" href="assets/docs/技术报告-济海追风1队-飞跃雷区.pdf" target="_blank" rel="noopener">在线预览</a><a class="dl" href="assets/docs/技术报告-济海追风1队-飞跃雷区.pdf" download="第21届技术报告-济海追风1队-飞跃雷区.pdf">下载</a></span>
+        </article>
+        <article class="report-card">
+          <div class="rc-top"><span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>2 队 · 轮腿穿越</b></div>
+          <span>轮腿复合结构设计、越障策略与稳定性控制。</span>
+          <span class="doc-actions"><a class="view" href="assets/docs/技术报告-济海追风2队-轮腿穿越.pdf" target="_blank" rel="noopener">在线预览</a><a class="dl" href="assets/docs/技术报告-济海追风2队-轮腿穿越.pdf" download="第21届技术报告-济海追风2队-轮腿穿越.pdf">下载</a></span>
+        </article>
+        <article class="report-card">
+          <div class="rc-top"><span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>3 队 · 蚂蚁搬家</b></div>
+          <span>搬运放置任务的定位、抓取与流程控制方案。</span>
+          <span class="doc-actions"><a class="view" href="assets/docs/技术报告-济海追风3队-蚂蚁搬家.pdf" target="_blank" rel="noopener">在线预览</a><a class="dl" href="assets/docs/技术报告-济海追风3队-蚂蚁搬家.pdf" download="第21届技术报告-济海追风3队-蚂蚁搬家.pdf">下载</a></span>
+        </article>
+        <article class="report-card">
+          <div class="rc-top"><span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>5 队 · 人工智能模型</b></div>
+          <span>端到端 AI 决策模型的训练、部署与车上推理。</span>
+          <span class="doc-actions"><a class="view" href="assets/docs/技术报告-济海追风5队-人工智能模型.pdf" target="_blank" rel="noopener">在线预览</a><a class="dl" href="assets/docs/技术报告-济海追风5队-人工智能模型.pdf" download="第21届技术报告-济海追风5队-人工智能模型.pdf">下载</a></span>
+        </article>
+        <article class="report-card">
+          <div class="rc-top"><span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>6 队 · 飞檐走壁</b></div>
+          <span>爬壁机构、吸附方案与高速爬壁姿态控制。</span>
+          <span class="doc-actions"><a class="view" href="assets/docs/技术报告-济海追风6队-飞檐走壁.pdf" target="_blank" rel="noopener">在线预览</a><a class="dl" href="assets/docs/技术报告-济海追风6队-飞檐走壁.pdf" download="第21届技术报告-济海追风6队-飞檐走壁.pdf">下载</a></span>
+        </article>
+        <article class="report-card">
+          <div class="rc-top"><span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>7 队 · 单车定向</b></div>
+          <span>单车平台定向行驶的方案设计与控制实现。</span>
+          <span class="doc-actions"><a class="view" href="assets/docs/技术报告-济海追风7队-单车定向.pdf" target="_blank" rel="noopener">在线预览</a><a class="dl" href="assets/docs/技术报告-济海追风7队-单车定向.pdf" download="第21届技术报告-济海追风7队-单车定向.pdf">下载</a></span>
+        </article>
+        <article class="report-card">
+          <div class="rc-top"><span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><b>8 队 · 卡丁快跑</b></div>
+          <span>多核流水线图像识别与极速跟随控制（TC387 多核架构）。</span>
+          <span class="doc-actions"><a class="view" href="assets/docs/技术报告-济海追风8队-卡丁快跑.pdf" target="_blank" rel="noopener">在线预览</a><a class="dl" href="assets/docs/技术报告-济海追风8队-卡丁快跑.pdf" download="第21届技术报告-济海追风8队-卡丁快跑.pdf">下载</a></span>
+        </article>
+      </div>
+    </div>
+
+    <!-- 竞赛专区 / 比赛实录（数据驱动，见 training-data.js 中 scope='showcase' 的分类） -->
+    <h3 class="sub-head">竞赛专区与比赛实录</h3>
+    <p class="tip">赛规解读、组别解析与赛场第一视角；视频来自 B 站与抖音官方号。</p>
+    <div id="showcaseCats" class="showcase-cats"></div>
+
+    <!-- 自制视频内嵌 -->
+    <h3 class="sub-head">社团自制视频</h3>
+    <p class="tip">B站官方号出品，站内直接看。</p>
+    <div class="embed-grid" data-s3d>
+      <div class="embed-card">
+        <div class="em-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1r9Lh6hEEQ&autoplay=0" title="沉浸式体验济海追风硬件的一天" loading="lazy" allowfullscreen></iframe></div>
+        <div class="em-cap"><b>沉浸式体验济海追风硬件的一天</b><span>Vlog</span></div>
+      </div>
+      <div class="embed-card">
+        <div class="em-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1S5Q6BdEiL&autoplay=0" title="智能车选手值得尝试的轻量3D打印耗材开箱测评" loading="lazy" allowfullscreen></iframe></div>
+        <div class="em-cap"><b>轻量 3D 打印耗材开箱测评</b><span>测评</span></div>
+      </div>
+    </div>
+
+    <!-- 开源 -->
+    <h3 class="sub-head">开源与代码</h3>
+    <div class="embed-grid">
+      <a class="quick-card" href="training.html#cat-toolchain" style="--ac:#34d399;grid-column:1/-1">
+        <b>学习路线里的代码托管指南</b>
+        <span>GitHub / Gitee 怎么用、怎么找现成方案——培训中心「工程工具与进阶路线」分类。</span>
+        <span class="go">去看指南 →</span>
+      </a>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -79,17 +252,18 @@
     </div>
     <nav class="fg-col" aria-label="站内导航">
       <b>站内导航</b>
+      <a href="index.html">首页</a>
       <a href="about.html">关于实验室</a>
       <a href="news.html">新闻动态</a>
-      <a href="honors.html">获奖荣誉</a>
-      <a href="showcase.html">成果沉淀</a>
       <a href="training.html">培训中心</a>
+      <a href="contest-watch.html">赛事追踪</a>
       <a href="/wiki/">社团 Wiki</a>
     </nav>
     <nav class="fg-col" aria-label="关注我们">
       <b>关注我们</b>
       <a href="https://space.bilibili.com/3706956032247893" target="_blank" rel="noopener">B站官方号</a>
       <a href="https://www.douyin.com/search/%E6%B5%8E%E6%B5%B7%E8%BF%BD%E9%A3%8E" target="_blank" rel="noopener">抖音「HEU济海追风」</a>
+      <a href="https://heusmartcar.xyz/" target="_blank" rel="noopener">中转站</a>
     </nav>
   </div>
   <!-- 部署期填写 ICP 备案号后移除 hidden -->
@@ -121,5 +295,7 @@
   list.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script src="data/training-data.js"></script>
+<script src="assets/js/showcase.js"></script>
 </body>
 </html>

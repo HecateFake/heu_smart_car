@@ -25,7 +25,7 @@ var TRACKS = {
       { num: '04', title: '找到你的方向', sub: '学习思维 · 赛道选择', anchor: 'cat-growth' }
     ],
     roadmapCols: 'cols4',
-    raceCta: { href: 'showcase.html#cat-race', title: '想跑智能车？直通竞赛专区', sub: '赛规解析 · 组别介绍 · 往届国赛视频 —— 先看懂比赛，再决定怎么上车' },
+    raceCta: { href: 'news.html#cat-race', title: '想跑智能车？直通竞赛专区', sub: '赛规解析 · 组别介绍 · 往届国赛视频 —— 先看懂比赛，再决定怎么上车' },
     schedule: [
       { name: '第一次培训', topic: '硬件入门与工具使用', date: '9 月 23 日', owner: '硬件培训负责人', status: 'done', statusText: '已收官',
         materials: [
@@ -186,7 +186,7 @@ var TRACKS = {
       { name: '第四次培训', topic: '数字图像处理与视觉循迹', date: '以当期通知为准', owner: '软件培训负责人', status: 'now', statusText: '进行中',
         materials: [
           { t: '讲义 PDF', u: 'assets/docs/sw-training-4.pdf' },
-          { t: '考核安排', u: 'training-sw.html#exam-plan' },
+          { t: '考核安排', u: 'training.html#exam-plan' },
           { t: '官方号', u: 'https://space.bilibili.com/3706956032247893' }
         ], exam: '视觉循迹完整一圈 · 验收次数与时段以当期通知为准' }
     ],
@@ -338,7 +338,7 @@ var CURRENT = {
       "tag": "SW",
       "accent": "#34d399",
       "info": "视觉循迹 · 开放调试与验收安排以当期通知为准",
-      "href": "training-sw.html#exam-plan",
+      "href": "training.html#exam-plan",
       "linkText": "考核安排"
     },
     {

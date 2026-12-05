@@ -85,7 +85,6 @@ for (const doc of docs) {
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-await copyFile(path.join(root, 'index.html'), path.join(output, 'index.html'));
 await mkdir(path.join(output, 'assets'), { recursive: true });
 for (const asset of ['club-logo.png', 'heu-emblem.png']) await copyFile(path.join(root, 'assets', asset), path.join(output, 'assets', asset));
 await mkdir(path.join(output, 'wiki'), { recursive: true });

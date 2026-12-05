@@ -1,6 +1,6 @@
 # 济海追风 Wiki 维护说明
 
-网站首页为实验室官网（源文件在 `site/`），原硬件学习导航位于 `/legacy-nav/`。Wiki 由 `content/wiki/` 内的 Markdown 文档生成。`recruitment`、`hardware`、`lab` 分别对应招新进度、硬件公告和实验室须知。
+网站首页为实验室官网（源文件在 `site/`），站内收敛为五个入口：首页 `/`、关于 `/about.html`、动态 `/news.html`（新闻 + 荣誉 + 成果沉淀）、培训 `/training.html`（软件赛道 + 讲义中心 + 考核安排 + Wiki 入口）与赛题追踪 `/contest-watch.html`；硬件赛道保留为培训下的子页 `/training-hw.html`。原硬件学习导航单页已下线，不再生成。Wiki 由 `content/wiki/` 内的 Markdown 文档生成。`recruitment`、`hardware`、`lab` 分别对应招新进度、硬件公告和实验室须知。
 
 ## 本地预览
 
@@ -40,8 +40,8 @@
 
 - 培训日程、讲义、当前阶段和考核安排维护 `site/data/training-data.js`；开放调试时间与验收起始日期、值班时段分别填写。渲染器从数据读取教室与规则。
 - 新闻只改 `site/data/news-data.js`，按事件日期倒序排列。构建脚本为首页和动态页生成静态新闻，禁用 JavaScript 时仍能阅读。
-- `npm run build` 检查整站本地链接、资源、静态与数据生成的锚点，以及十个主页面的导航一致性。
-- 本机安装 Playwright 和 Chromium 后运行 `npm run check:browser`：覆盖 1440 / 768 / 390 三种屏宽、浏览器生成的链接、当前规则、搜索筛选、打卡持久化、移动菜单、旧赛道链接跳转和无 JavaScript 新闻。可用 `SITE_QA_DIR` 指定截图和报告目录，`SITE_PREVIEW_URL` 指定待验收部署地址。
+- `npm run build` 检查整站本地链接、资源、静态与数据生成的锚点，以及全部壳页面的导航一致性（五个入口 + 中转站 + 页脚）。
+- 本机安装 Playwright 后运行 `npm run check:browser`：覆盖 1440 / 768 / 390 三种屏宽、浏览器生成的链接、当前规则、搜索筛选、打卡持久化、移动菜单、旧赛道链接跳转和无 JavaScript 新闻与统计数字。默认用 Chromium，`PLAYWRIGHT_BROWSER=webkit` 改用 WebKit；可用 `SITE_QA_DIR` 指定截图和报告目录，`SITE_PREVIEW_URL` 指定待验收部署地址。
 
 ## 本机 CSDN 赛事追踪
 

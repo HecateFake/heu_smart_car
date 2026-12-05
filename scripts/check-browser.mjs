@@ -1,4 +1,4 @@
-// Optional local QA: npm run check:browser (requires Playwright + Chromium).
+// Optional local QA: npm run check:browser (requires Playwright; Chromium by default, set PLAYWRIGHT_BROWSER=webkit for the Safari engine).
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -6,9 +6,10 @@ import { readFile, readdir, stat, mkdir, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 const require = createRequire(import.meta.url);
-let chromium;
-try { ({ chromium } = require('playwright')); }
-catch { ({ chromium } = require(path.join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'playwright'))); }
+let playwright;
+try { playwright = require('playwright'); }
+catch { playwright = require(path.join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'playwright')); }
+const browserType = playwright[process.env.PLAYWRIGHT_BROWSER || 'chromium'];
 const root = path.resolve('dist');
 const evidence = process.env.SITE_QA_DIR;
 if (evidence) await mkdir(evidence, { recursive: true });
@@ -31,7 +32,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = process.env.SITE_PREVIEW_URL || `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch();
+const browser = await browserType.launch();
 const report = { viewports: [], localLinks: 0, externalLinks: [], checks: [] };
 const external = new Set();
 try {
@@ -54,21 +55,21 @@ try {
       }));
       ids.set(relative, new Set(dom.ids));
       for (const href of dom.links) links.push([relative, href]);
-      if (!relative.startsWith('assets/') && !relative.startsWith('legacy-nav/')) {
+      if (!relative.startsWith('assets/')) {
         assert.equal(dom.overflow, false, `Horizontal overflow: ${relative} @${width}`);
       }
-      if (evidence && ['training-sw.html', 'training.html', 'honors.html', 'index.html'].includes(relative) && width !== 768) {
+      if (evidence && ['training.html', 'news.html', 'about.html', 'index.html'].includes(relative) && width !== 768) {
         // Reveal the sections as a reader scrolls before capturing the full page.
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 20)); } scrollTo(0,0); });
         await page.screenshot({ path: path.join(evidence, `${relative}-${width}.png`) });
-        if (relative === 'training-sw.html') { await page.evaluate(() => window.scrollTo({top: document.getElementById('exam-plan').getBoundingClientRect().top + scrollY - 120, behavior: 'instant'})); await page.waitForTimeout(100); await page.screenshot({path:path.join(evidence, `exam-plan-${width}.png`)}); }
+        if (relative === 'training.html') { await page.evaluate(() => window.scrollTo({top: document.getElementById('exam-plan').getBoundingClientRect().top + scrollY - 120, behavior: 'instant'})); await page.waitForTimeout(100); await page.screenshot({path:path.join(evidence, `exam-plan-${width}.png`)}); }
       }
     }
     for (const [relative, href] of links) {
       if (/^(data:|mailto:|tel:|javascript:|blob:)/i.test(href) || href.includes('${')) continue;
       const url = new URL(href, `${origin}/${relative}`);
       if (url.origin !== origin) { external.add(url.href); continue; }
-      if (url.pathname === '/training.html' && /^(sw|hw)$/.test(url.searchParams.get('track'))) url.pathname = `/training-${url.searchParams.get('track')}.html`;
+      if (url.pathname === '/training.html' && url.searchParams.get('track') === 'hw') url.pathname = '/training-hw.html';
       const file = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
       assert.ok((await stat(path.join(root, file)).catch(() => null))?.isFile(), `Broken rendered link: ${relative} → ${href}`);
       if (url.hash && file.endsWith('.html')) assert.ok(ids.get(file)?.has(decodeURIComponent(url.hash.slice(1))), `Missing rendered anchor: ${relative} → ${href}`);
@@ -80,17 +81,21 @@ try {
   }
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto(`${origin}/training-sw.html`);
+  await page.goto(`${origin}/training.html`);
   const plan = await page.locator('#examPlan').innerText();
   for (const text of ['实验室开放教室', '以当期通知为准', '个人面试', '11.7 V']) assert.ok(plan.includes(text), `Missing current rule: ${text}`);
   assert.ok(!plan.includes('61#2162') && !plan.includes('61#2155') && !plan.includes('本次考核没有面试'));
-  await page.locator('#menuBtn').click();
-  assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'), 'true');
-  await page.locator('#mobileNav a[href="training.html"]').click();
-  await page.waitForURL('**/training.html');
+  // 移动菜单：壳上的 <details>，shell.js 负责 aria-expanded
+  await page.locator('.jh-menu-toggle').click();
+  assert.equal(await page.locator('.jh-menu-toggle').getAttribute('aria-expanded'), 'true');
+  await page.locator('.jh-menu-panel a[href="/news.html"]').click();
+  await page.waitForURL('**/news.html');
+  assert.equal(await page.locator('#newsList .news-item').count(), 11);
+  assert.equal(await page.locator('.report-card').count(), 7);
+  assert.equal(await page.locator('#showcaseCats .cat-section').count(), 2);
+  await page.goto(`${origin}/training.html`);
   assert.equal(await page.locator('#docs .doc-card').count(), 7);
   assert.ok((await page.locator('#currentBar').innerText()).includes('以当期通知为准'));
-  await page.goto(`${origin}/training-sw.html`);
   const button = page.locator('.btn-done').first();
   const key = await button.getAttribute('data-key');
   await button.click();
@@ -119,8 +124,11 @@ try {
   assert.equal(await staticPage.locator('.gallery.snap .g-item').count(), 4);
   assert.equal(await staticPage.locator('.news-grid .news-card').count(), 2);
   assert.equal(await staticPage.locator('footer .fg-brand').count(), 1);
+  // 壳导航是纯 CSS：关掉脚本也要在，首页统计数字要是真实数值
+  assert.equal(await staticPage.locator('.jh-nav .jh-links a').count(), 5);
+  assert.deepEqual(await staticPage.locator('.hero-stats b').allInnerTexts(), ['2006', '20 年', '8 支', '30 人次']);
   await noJS.close();
-  report.checks.push('current exam rules', 'mobile menu', 'lecture links', 'persistent check-in', 'search and filters', 'legacy track redirect', 'news without JavaScript');
+  report.checks.push('current exam rules', 'mobile menu', 'lecture links', 'persistent check-in', 'search and filters', 'legacy track redirect', 'news without JavaScript', 'shell nav and real stats without JavaScript');
   report.externalLinks = [...external].sort();
   if (evidence) await writeFile(path.join(evidence, 'browser-report.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ viewports: report.viewports, localLinks: report.localLinks, externalLinks: external.size, checks: report.checks }, null, 2));

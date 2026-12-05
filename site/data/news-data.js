@@ -7,12 +7,12 @@ var NEWS = [
   {
     date: '2026-11-05', tag: '培训', t: '第四次软件培训开放调试：视觉循迹，11 月 9 日起验收',
     d: '开放期为 11 月 5–25 日；每天 10:00 后至 23:00 前可组装、调试。11 月 9 日起仅在值班时段验收，面向第三次考核通过人员；讲义、完赛判定、源码与安全要求已更新。',
-    link: 'training-sw.html#exam-plan', linkText: '第四次考核安排'
+    link: 'training.html#exam-plan', linkText: '第四次考核安排'
   },
   {
     date: '2026-11-04', tag: '培训', t: '第四次视觉循迹考核规则更新',
     d: '个人独立编写源码，每人每个两小时值班时段最多 3 次正式验收。首次有效完赛并提交源码后暂记所在班次，代码复查通过后确认；另有代码质量审查与个人面试，具体面试和录取安排另行通知。',
-    link: 'training-sw.html#exams', linkText: '考核任务'
+    link: 'training.html#exams', linkText: '考核任务'
   },
   {
     date: '2026-11-03', tag: '培训', t: '第三次软件培训考核开放期结束',
@@ -27,12 +27,12 @@ var NEWS = [
   {
     date: '2026-10-15', tag: '培训', t: '软件第二次培训进行中：持久化菜单与姿态解算',
     d: '第二次培训聚焦三级菜单与参数掉电保存、IMU 姿态解算与 VOFA+ 可视化；考核开放期 10 月 15–27 日，开放时段内到场由指导人员验收。讲义与回放已上线，任务卡与考核安排见培训中心。',
-    link: 'training-sw.html#exams', linkText: '历史任务'
+    link: 'training.html#exams', linkText: '历史任务'
   },
   {
     date: '2026-10-11', tag: '培训', t: '第一次软件培训考核收官',
     d: '「呼吸灯」任务验收结束；第二次培训随即启动，错过进度的同学可看回放自学跟上。',
-    link: 'training-sw.html#exams', linkText: '考核专区'
+    link: 'training.html#exams', linkText: '考核专区'
   },
   {
     date: '2026-09-24', tag: '本站', t: '济海追风实验室官方网站启用',
@@ -57,6 +57,6 @@ var NEWS = [
   {
     date: '2026-08-31', tag: '竞赛', t: '第 21 届全国大学生智能汽车竞赛收官：8 支队伍获奖',
     d: '全国一等奖 3 队、全国二等奖 3 队、全国三等奖 1 队、省二等奖 1 队；飞跃雷区组获全国第二名与嘉立创卓越工程奖。',
-    link: 'honors.html', linkText: '获奖荣誉'
+    link: 'news.html#honors', linkText: '获奖荣誉'
   }
 ];
