@@ -130,7 +130,7 @@
     }).join('');
     box.innerHTML =
       '<div class="sec-head"><h2><small>SCHEDULE</small>培训日程与考核</h2>' +
-      '<p class="tip">具体时间以当次通知为准；考核在开放时段内到场，由指导人员验收。</p></div>' +
+      '<p class="tip">培训与考核的具体时间以当期通知为准。</p></div>' +
       '<div class="sched-wrap"><table class="sched"><thead><tr>' +
       '<th>场次</th><th>主题</th><th>时间</th><th>材料</th><th>考核</th><th>负责人</th><th>状态</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
@@ -304,20 +304,20 @@
     var box = $('#examPlan');
     if (!box || typeof EXAM_ROUND === 'undefined' || !EXAM_ROUND.track) return;
     var e = EXAM_ROUND;
-    var hours = e.hours.map(function (h) {
+    var hours = (e.hours || []).map(function (h) {
       return '<div class="plan-row"><span>' + h.days + '</span><b>' + h.time + '</b></div>';
     }).join('');
     box.innerHTML =
       '<div class="plan-strip">' +
       '<div class="ps-item"><span>开放期</span><b>' + e.window + '</b></div>' +
       '<div class="ps-item"><span>教室</span><b>' + e.roomLabel + '</b><em>组装、调试与验收场地</em></div>' +
-      '<div class="ps-item"><span>值班</span><b>每 2 小时一班</b><em>只答知识性问题</em></div>' +
+      '<div class="ps-item"><span>值班</span><b>以当期通知为准</b><em>只答知识性问题</em></div>' +
       '</div>' +
       '<div class="plan-grid">' +
       '<div class="plan-card"><b>开放、验收与答疑</b>' +
       '<p class="plan-text">' + e.openHours + '</p>' +
       '<p class="plan-text"><strong>' + e.acceptanceStart + '</strong></p>' +
-      '<div class="plan-rows">' + hours + '</div>' +
+      (hours ? '<div class="plan-rows">' + hours + '</div>' : '') +
       '<p class="plan-note">' + e.room + '</p>' +
       '<p class="plan-note">' + e.duty + '</p></div>' +
       '<div class="plan-card"><b>考核对象与任务</b><p class="plan-text">' + e.eligibility + '</p><p class="plan-text">' + e.must + '</p>' +
