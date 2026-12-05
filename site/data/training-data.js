@@ -27,7 +27,7 @@ var TRACKS = {
     roadmapCols: 'cols4',
     raceCta: { href: 'showcase.html#cat-race', title: '想跑智能车？直通竞赛专区', sub: '赛规解析 · 组别介绍 · 往届国赛视频 —— 先看懂比赛，再决定怎么上车' },
     schedule: [
-      { name: '第一次培训', topic: '硬件入门与工具使用', date: '9 月 23 日', owner: '吕弘博', status: 'done', statusText: '已收官',
+      { name: '第一次培训', topic: '硬件入门与工具使用', date: '9 月 23 日', owner: '硬件培训负责人', status: 'done', statusText: '已收官',
         materials: [
           { t: '讲义', u: 'assets/docs/hw-training-1.pdf' },
           { t: '回放', u: 'https://www.bilibili.com/video/BV1cWaM6rEo8' }
@@ -37,7 +37,7 @@ var TRACKS = {
           { t: '讲义', u: 'assets/docs/hw-training-2.html' },
           { t: '回放', u: 'https://www.bilibili.com/video/BV1nvpC6mEt9' }
         ],
-        exam: '原定集中验收期已过；后续安排及实际结果以群通知为准' }
+        exam: '原定集中验收期已过；后续安排及实际结果另行通知' }
     ],
     cats: [
       {
@@ -163,13 +163,13 @@ var TRACKS = {
     roadmapCols: 'cols4',
     raceCta: null,
     schedule: [
-      { name: '第一次培训', topic: '嵌入式软件开发入门', date: '9 月 23 日', owner: '李政熙', status: 'done', statusText: '已收官',
+      { name: '第一次培训', topic: '嵌入式软件开发入门', date: '9 月 23 日', owner: '软件培训负责人', status: 'done', statusText: '已收官',
         materials: [
           { t: '讲义', u: 'assets/docs/sw-training-1.pdf' },
           { t: '回放', u: 'https://www.bilibili.com/video/BV1CzaT6rEvj' }
         ],
         exam: '呼吸灯（基础）/ 呼吸闪烁交替（提高）· 考核周期 1 周' },
-      { name: '第二次培训', topic: '持久化菜单与姿态解算', date: '10 月 15 日起 · 开放至 10 月 27 日', owner: '王玉莹、廖旺', status: 'done', statusText: '考核期已结束',
+      { name: '第二次培训', topic: '持久化菜单与姿态解算', date: '10 月 15 日起 · 开放至 10 月 27 日', owner: '软件培训负责人', status: 'done', statusText: '考核期已结束',
         materials: [
           { t: '菜单讲义', u: 'assets/docs/sw-training-2-menu.html' },
           { t: '姿态课件', u: 'assets/docs/sw-training-2-imu.html' },
@@ -177,13 +177,13 @@ var TRACKS = {
           { t: '姿态回放', u: 'https://www.bilibili.com/video/BV1FSJk6BEx8' }
         ],
         exam: '菜单 + 姿态解算 · 考核周期 2 周（10-15 ~ 10-27）' },
-      { name: '第三次培训', topic: '电机闭环控制（增量式 PI）', date: '考核 10 月 29 日–11 月 3 日', owner: '欧阳佳颖', status: 'done', statusText: '考核期已结束',
+      { name: '第三次培训', topic: '电机闭环控制（增量式 PI）', date: '考核 10 月 29 日–11 月 3 日', owner: '软件培训负责人', status: 'done', statusText: '考核期已结束',
         materials: [
           { t: '交互课件', u: 'assets/docs/sw-training-3.html' },
           { t: 'PDF', u: 'assets/docs/sw-training-3.pdf' },
           { t: '官方号', u: 'https://space.bilibili.com/3706956032247893' }
         ], exam: '速度闭环 · 目标 50 计数/5 ms · 历史任务见考核专区' },
-      { name: '第四次培训', topic: '数字图像处理与视觉循迹', date: '开放 11 月 5–25 日 · 11 月 9 日起验收', owner: '秦华骏', status: 'now', statusText: '开放调试中',
+      { name: '第四次培训', topic: '数字图像处理与视觉循迹', date: '开放 11 月 5–25 日 · 11 月 9 日起验收', owner: '软件培训负责人', status: 'now', statusText: '开放调试中',
         materials: [
           { t: '讲义 PDF', u: 'assets/docs/sw-training-4.pdf' },
           { t: '考核安排', u: 'training-sw.html#exam-plan' },
@@ -219,8 +219,7 @@ var TRACKS = {
         desc: '代码放哪、路线怎么走：托管平台与系统化自学地图，做之前先看看有没有现成轮子。',
         items: [
           { id: 'github', t: 'GitHub', d: '全球最大的开源平台，看别人的代码、找现成的方案。', url: 'https://github.com/', tags: ['开源', '仓库'], type: 'site' },
-          { id: 'gitee', t: 'Gitee', d: '国内的代码托管平台，访问更快。实验室公共仓库也在这里。', url: 'https://gitee.com/', tags: ['国内', '仓库'], type: 'site' },
-          { id: 'lab-repo', t: '济海追风实验室公共仓库（Gitee）', d: '社团 19/20/21 届各组别的工程代码归档，入队后可参考学习。', url: 'https://gitee.com/WL2002/ji_hai_zhui_feng', tags: ['社团仓库', '参考代码'], type: 'site' },
+          { id: 'gitee', t: 'Gitee', d: '国内的代码托管平台，访问更快。', url: 'https://gitee.com/', tags: ['国内', '仓库'], type: 'site' },
           { id: 'csdiy', t: '计算机自学指南（CSDIY）', d: '系统化的计算机自学路线图，开源、持续更新。', url: 'https://csdiy.wiki/', tags: ['自学路线', '开源'], type: 'site' },
           { id: 'missing-semester', t: '计算机教育中缺失的一课', d: 'MIT 经典课程中文版：命令行、Git、编辑器、脚本——学校不教但必备。', url: 'https://missing-semester-cn.github.io/', tags: ['MIT', '工程技能'], type: 'site' }
         ]
@@ -338,7 +337,7 @@ var CURRENT = {
       "name": "软件第四次培训",
       "tag": "SW",
       "accent": "#34d399",
-      "info": "视觉循迹 · 11 月 5–25 日开放调试（61#2162），11 月 9 日起值班时段验收",
+      "info": "视觉循迹 · 11 月 5–25 日开放调试，11 月 9 日起值班时段验收",
       "href": "training-sw.html#exam-plan",
       "linkText": "考核安排"
     },
@@ -346,12 +345,12 @@ var CURRENT = {
       "name": "硬件培训资料",
       "tag": "HW",
       "accent": "#4fd6ff",
-      "info": "第一、二次讲义与回放已上线；第二次原定验收期已过，后续安排以群通知为准",
+      "info": "第一、二次讲义与回放已上线；第二次原定验收期已过，后续安排另行通知",
       "href": "training-hw.html#schedule",
       "linkText": "硬件日程"
     }
   ],
-  "note": "第三次软件考核期已结束。第三、四次讲义见下方讲义中心；新增录播请关注 B 站官方号与群通知。"
+  "note": "第三次软件考核期已结束。第三、四次讲义见下方讲义中心；新增录播请关注 B 站官方号。"
 };
 
 /* 当前考核安排（软件页「考核安排」区块；随轮次更新：改这里即可，置空 track 则隐藏） */
@@ -361,8 +360,8 @@ var EXAM_ROUND = {
   "window": "2026 年 11 月 5 日–11 月 25 日",
   "openHours": "每天 10:00 之后至 23:00 之前可组装、调试",
   "acceptanceStart": "11 月 9 日起，仅在下列值班时段验收；此前不进行验收",
-  "roomLabel": "61#2162",
-  "room": "开放教室：61#2162。非值班开放时间不安排人员验收或答疑。",
+  "roomLabel": "实验室开放教室",
+  "room": "场地为实验室开放教室。非值班开放时间不安排人员验收或答疑。",
   "hours": [
     {
       "days": "周一、周二、周四、周五",
@@ -378,7 +377,7 @@ var EXAM_ROUND = {
     }
   ],
   "duty": "值班每班 2 小时；值班人员只解答知识性问题，编码细节由学员自行完成。",
-  "eligibility": "面向第三次考核通过人员；同组共用硬件，个人独立编写代码、独立计算成绩。车辆领取与分组按群通知办理。",
+  "eligibility": "面向第三次考核通过人员；同组共用硬件，个人独立编写代码、独立计算成绩。车辆领取与分组另行通知。",
   "must": "在白底 PVC 赛道（蓝底布）上，从发车区出发，沿规定路线完整跑完一圈并回到发车区；十字路口直行，完赛后不要求自动停车。",
   "source": [
     "代码须本人独立完成，同车人员只共用硬件。",
@@ -403,8 +402,8 @@ var EXAM_ROUND = {
   ],
   "board": [
     "车模为散装，组内协调组装、维护和使用；领取车模时及值班时段内可询问组装方式。",
-    "车模不可带离实验室；可放在 2162，需寄存 2160 时联系当天值班人员。",
-    "每次用完车模，或组内所有人员离开后，必须拔下电池，将电池放入 2162 门口电池隔离柜。",
+    "车模不可带离实验室；可放在开放教室，需寄存时联系当天值班人员。",
+    "每次用完车模，或组内所有人员离开后，必须拔下电池，将电池放入开放教室门口电池隔离柜。",
     "使用 3S1P 标压电池，电压低于 11.7 V 禁止使用；充电方法询问当天值班人员。电池和电池电压检测器（BB 响）均为组内资产。",
     "妥善保管车辆、学习板、下载器、摄像头、电机、屏幕、电池及检测器等硬件；损坏自行承担。电池损毁须赔偿，造成安全事故的取消继续考核资格。",
     "接线、插拔外设前断电，通电前检查接线和电源极性；车辆异常时立即断电并联系值班人员。",
@@ -443,7 +442,7 @@ var GLOSSARY = [
   { t: '传感器 / 控制器 / 执行器', d: '智能车的「感知 / 思考 / 动作」三段结构——把物理量变成电信号、算出控制量、再驱动机械动作。' }
 ];
 
-/* 考核专区（随培训进度增补；口径以讲义与招新群通知为准）
+/* 考核专区（随培训进度增补；口径以讲义与当次通知为准）
  * status: 'open' 进行中 | 'done' 已收官（归档样式）*/
 var EXAMS = [
   {
@@ -455,7 +454,7 @@ var EXAMS = [
     ],
     bonus: '用定时器硬件 PWM 实现者，验收时予以加分肯定。',
     ref: '例程：E01_gpio_demo（软件方式）/ E04_pwm_demo（硬件 PWM）',
-    owner: '李政熙', period: '考核周期 1 周', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 1 周', status: 'done'
   },
   {
     session: '软件 · 第一次培训', title: '提高任务：呼吸与闪烁交替',
@@ -466,7 +465,7 @@ var EXAMS = [
     ],
     bonus: null,
     ref: '例程：E01_gpio_demo（闪烁）＋ E04_pwm_demo（呼吸）组合',
-    owner: '李政熙', period: '考核周期 1 周', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 1 周', status: 'done'
   },
   {
     session: '软件 · 第二次培训', title: '基础任务：持久化菜单',
@@ -482,7 +481,7 @@ var EXAMS = [
     ],
     bonus: null,
     ref: '讲义：软件第二次培训 · 持久化菜单',
-    owner: '王玉莹', period: '考核周期 2 周（10-15 ~ 10-27）', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 2 周（10-15 ~ 10-27）', status: 'done'
   },
   {
     session: '软件 · 第二次培训', title: '基础任务：姿态解算',
@@ -499,7 +498,7 @@ var EXAMS = [
     ],
     bonus: null,
     ref: '课件：软件第二次培训 · 陀螺仪与姿态解算（含交互演示）',
-    owner: '廖旺', period: '考核周期 2 周（10-15 ~ 10-27）', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 2 周（10-15 ~ 10-27）', status: 'done'
   },
   {
     "session": "软件 · 第三次培训",
@@ -511,12 +510,12 @@ var EXAMS = [
       "500 ms 内收敛至 50±5 计数/5 ms，随后 500 ms 保持；目标、实际、PWM 三路波形同屏。"
     ],
     "checkpoints": [
-      "原开放期：10 月 29 日至 11 月 3 日，默认 61#2155。",
+      "原开放期：10 月 29 日至 11 月 3 日。",
       "本轮考核期已结束；本卡保留任务供复习，不作为当前验收安排。"
     ],
     "bonus": null,
     "ref": "讲义：软件第三次培训 · 电机闭环控制",
-    "owner": "欧阳佳颖",
+    "owner": "软件培训负责人",
     "period": "10 月 29 日–11 月 3 日",
     "status": "done"
   },
@@ -536,7 +535,7 @@ var EXAMS = [
     ],
     "bonus": null,
     "ref": "讲义：软件第四次培训 · 数字图像处理",
-    "owner": "秦华骏",
+    "owner": "软件培训负责人",
     "period": "11 月 9–25 日值班时段验收",
     "status": "open"
   }
