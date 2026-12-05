@@ -1,0 +1,44 @@
+/* ================================================================
+ * 实验室站共用设计 token（重构第一步：壳 + 首页 + 赛题追踪）
+ * 参数照抄中转站 /data/new-api/branding/site-shell.css，不自创数值。
+ * 只被 index.html 与 contest-watch.html 引入；其余页面保持原样，
+ * 等后续步骤合并入口时再统一接入。
+ * ================================================================ */
+:root{
+  /* ---- 颜色 ---- */
+  --ink:#f5f7fa;
+  --mute:rgba(236,242,250,.64);
+  --line:rgba(255,255,255,.10);
+  --glass:rgba(12,16,24,.30);
+  --accent-from:#ff8a2a;           /* 强调色：橙 */
+  --accent-to:#3a8dff;             /* 强调色：蓝 */
+  --accent:linear-gradient(90deg,var(--accent-from),var(--accent-to));
+  --focus:#8fd0ff;                 /* 焦点环 */
+  --bg:#04070c;
+
+  /* ---- 字体栈 ---- */
+  --font:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* ---- 玻璃 ---- */
+  --glass-blur:blur(18px) saturate(150%);
+  --glass-radius:16px;
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 50px -20px rgba(0,0,0,.7);
+
+  /* ---- 动效 ---- */
+  --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* ---- 壳布局 ---- */
+  --nav-h:64px;
+  --nav-top:20px;
+  --nav-w:min(1200px,calc(100% - 40px));
+  --nav-gap:calc(var(--nav-top) + var(--nav-h) + 12px);
+
+  /* ---- 旧变量对齐到新 token：内容区与壳说同一套话 ---- */
+  --txt:var(--ink);
+  --sub:var(--mute);
+  --panel:rgba(255,255,255,.04);
+  --panel-hi:rgba(255,255,255,.08);
+  --bg0:var(--bg);
+  --bg1:#0a1018;
+  --radius:16px;
+}
