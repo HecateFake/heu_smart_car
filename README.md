@@ -2,12 +2,48 @@
 
 网站首页为实验室官网（源文件在 `site/`），原硬件学习导航位于 `/legacy-nav/`。Wiki 由 `content/wiki/` 内的 Markdown 文档生成。`recruitment`、`hardware`、`lab` 分别对应招新进度、硬件公告和实验室须知。
 
-## 本地预览与发布
+## 本地预览
 
 1. 安装 Node.js，运行 `npm ci`。
 2. 运行 `npm run build`，静态网站输出到 `dist/`。
 3. 用静态服务器预览 `dist/`，例如 `npx serve dist`。直接双击 HTML 文件无法正确测试以 `/` 开头的链接。
-4. 从最新 `origin/main` 建批次分支和独立工作树；完成检查后推送该分支，向 `main` 发起 PR，交管理者审阅合并。Vercel 使用 `vercel.json` 中的构建命令和 `dist` 输出目录；先看预览部署，再按现有流程发布到正式环境。
+4. 从最新 `origin/main` 建批次分支和独立工作树；完成检查后推送该分支，向 `main` 发起 PR，交管理者审阅合并。
+
+## 发布（当前：hkvm）
+
+正式站点为 `https://lab.heusmartcar.xyz`，由 hkvm 上的独立静态容器提供，不占用主机的 80/443，只加入 Caddy 所在的 `hk-new-api_edge` 网络。Caddy 在 `/opt/new-api/Caddyfile` 里有一个 `lab.heusmartcar.xyz` 站点块，反向代理到 `lab-site:80`；证书由 Caddy 自动申请。
+
+合并到 `main` 后，在 hkvm 上执行发布脚本：
+
+```sh
+/data/lab-site/deploy.sh              # 拉取 origin/main → node:22-alpine 容器内 npm ci && npm run build → 原子切换 current
+/data/lab-site/deploy.sh --status     # 只读查看 current / previous / 容器状态
+/data/lab-site/deploy.sh --rollback   # 回滚到上一版
+/data/lab-site/deploy.sh --ref <ref>  # 从远端指定引用构建
+```
+
+脚本行为：工作区不干净即中止；`main` 只能快进；构建产物复制到 `/data/lab-site/releases/<时间戳>-<短SHA>/`；`/data/lab-site/current` 用相对符号链接原子切换（`mv -Tf`），上一版记到 `previous`；切换后对 `/`、`/contest-watch.html`、`/wiki/`、`/legacy-nav/` 与 `/api/contest-feed`（503）做健康检查，失败自动回滚；旧版本只保留最近 5 个，且永不删除 `current` / `previous`。
+
+服务器目录：
+
+| 路径 | 用途 |
+|---|---|
+| `/data/lab-site/repo` | 仓库检出（`origin` = `HecateFake/heu_smart_car`） |
+| `/data/lab-site/releases/` | 每次发布的构建产物 |
+| `/data/lab-site/current`、`previous` | 当前版与上一版符号链接 |
+| `/data/lab-site/nginx/default.conf` | 静态容器配置 |
+| `/data/lab-site/compose.yaml` | 独立 compose 项目（容器名 `lab-site`） |
+| `/data/lab-site/deploy.sh` | 发布脚本 |
+
+`/api/contest-feed` 目前没有后端，静态容器直接返回 `503 {"error":"赛事存档尚未同步。"}`，与 `api/contest-feed.mjs` 的契约一致；`/contest-watch.html` 会显示“暂时无法同步，保留当前画面并稍后重试。”并保留目录面板，不抛未捕获错误。
+
+## 发布（已弃用：Vercel）
+
+以下 Vercel 流程已不再用于本仓库的正式站点，保留仅为历史追溯：
+
+- `vercel.json` 里的 `buildCommand` / `outputDirectory` 仍可作为构建约定参考，但不再驱动任何正式部署。
+- 原 `https://heusmartcar.fun` 部署、旧 Vercel 项目和旧域名都不再维护。
+- `api/contest-feed.mjs` 与 `scripts/publish-watch-cloud.mjs` 依赖 Vercel Blob，本阶段不启用；hkvm 上没有 Blob 凭证，也没有实现 info-hub 抓取器。
 
 ## 更新内容
 
@@ -47,9 +83,11 @@
 - 默认只监听 127.0.0.1，不修改防火墙。局域网共享时，可在运行访客命令前把环境变量 WATCH_VISITOR_BIND 设为这台电脑的局域网 IPv4；访问地址为该 IPv4 加端口 4175。可选 WATCH_VISITOR_HOSTS 是逗号分隔的确切 Host 值，不支持通配。
 - 若要跨网络访问，可另设 HTTPS 反向代理到 127.0.0.1:4175（改写 Host 为 127.0.0.1:4175，或者在 WATCH_VISITOR_HOSTS 中指定对外域名），不要转发 4173 或 8765。电脑需保持开机、联网，并运行抓取和访客两个进程。
 
-## 官网公网追踪：本机抓取、只读存档上传
+## 官网公网追踪：本机抓取、只读存档上传（已弃用：Vercel Blob）
 
-`/contest-watch.html` 的线上版本通过同源的 `/api/contest-feed` 读取赛事存档。管理页、Bark 配置、本机已读、SQLite 和检查日志不会部署到 Vercel，本机也不用开放任何入站端口。电脑离线时，访客仍可打开最后一次成功同步的存档。
+本节描述的 Vercel Blob 存档流程在 hkvm 部署下**尚未启用**：hkvm 上没有 Blob 凭证，也没有实现 info-hub 抓取器。当前 `/api/contest-feed` 由静态容器直接返回 `503 {"error":"赛事存档尚未同步。"}`。以下内容保留为后续接入存档后端时的设计参考，不要据此认为线上已有赛事数据。
+
+`/contest-watch.html` 的线上版本通过同源的 `/api/contest-feed` 读取赛事存档。管理页、Bark 配置、本机已读、SQLite 和检查日志不会部署到公网，本机也不用开放任何入站端口。电脑离线时，访客仍可打开最后一次成功同步的存档。
 
 1. 仓库管理员审核合并后，在现有 Vercel 项目连接一个**专用 Private Blob Store**，并确认生产部署面向公众。连接后将项目的 Blob 凭证配置保留在 Vercel 的服务端环境，不要放进页面或仓库。
 2. 本机保留 info-hub 和此仓库的访客服务（`npm run preview:visitor`）运行；执行 `npm ci` 更新依赖。可先运行 `npm run publish:watch -- --dry-run` 检查允许公开的数据量，不会上传。
@@ -61,7 +99,7 @@
 
 第三次软件培训提供交互式 HTML 和 PDF；第四次提供公开 PDF，其排版源在 `content/lectures/`。发布副本须按公开范围移除个人信息和内部影像，教学真源由材料工作区维护。
 
-从本机材料工作区准备公开副本后，再生成第四次 PDF（Playwright 和 Chromium 为本机排版工具，不参与 Vercel 构建）：
+从本机材料工作区准备公开副本后，再生成第四次 PDF（Playwright 和 Chromium 为本机排版工具，不参与 `npm run build`）：
 
 ```sh
 python3 scripts/prepare-lectures.py --source-root <材料工作区路径>
