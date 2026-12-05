@@ -15,12 +15,13 @@ await collect();
 const context = vm.createContext({});
 vm.runInContext(await readFile('site/data/training-data.js', 'utf8'), context);
 // 分类板块由 training.js / showcase.js 运行时渲染，静态 HTML 里没有这些 id：
-//   training.html     = 软件赛道资源库（training-sw.html 已并入）
-//   training-hw.html  = 硬件赛道资源库
-//   news.html         = 成果沉淀里的竞赛专区 / 比赛实录（scope='showcase'）
+//   training.html = 软件赛道资源库 + 硬件赛道资源库（training-sw.html / training-hw.html 已并入）
+//   news.html     = 成果沉淀里的竞赛专区 / 比赛实录（scope='showcase'）
 const dynamicIds = new Map([
-  ['training.html', new Set(context.TRACKS.sw.cats.filter(c => !c.scope).map(c => `cat-${c.id}`))],
-  ['training-hw.html', new Set(context.TRACKS.hw.cats.filter(c => !c.scope).map(c => `cat-${c.id}`))],
+  ['training.html', new Set([
+    ...context.TRACKS.sw.cats.filter(c => !c.scope).map(c => `cat-${c.id}`),
+    ...context.TRACKS.hw.cats.filter(c => !c.scope).map(c => `cat-${c.id}`)
+  ])],
   ['news.html', new Set(context.TRACKS.hw.cats.filter(c => c.scope === 'showcase').map(c => `cat-${c.id}`))]
 ]);
 const cache = new Map();
@@ -34,8 +35,7 @@ async function validateLink(relative, href) {
   if (!href || /^(https?:|mailto:|tel:|javascript:|data:|blob:)/i.test(href) || href === '#' || href.includes('${')) return;
   const target = new URL(href, `https://site.invalid/${relative}`);
   if (target.origin !== 'https://site.invalid') return;
-  // Old track query links are supported by training.html's redirect (only the hardware track remains separate).
-  if (target.pathname.endsWith('/training.html') && target.searchParams.get('track') === 'hw') target.pathname = '/training-hw.html';
+  // 旧链接 training.html?track=hw|sw 不再跳转：硬件赛道已并入本页，落在页内板块即可。
   const targetFile = decodeURIComponent(target.pathname.slice(1)) + (target.pathname.endsWith('/') ? 'index.html' : '');
   if (targetFile.split('/').includes('..')) throw Error(`Invalid local path: ${href}`);
   const exists = await stat(path.join(output, targetFile)).catch(() => null);

@@ -1,8 +1,9 @@
 /* ================================================================
- * 培训中心逻辑（v0.4 拆页版）
- * 页面模式由 <body data-track="sw|hw|hub"> 决定：
- *  - hub：渲染当前培训速览、全站统计与讲义中心（training.html）；
- *  - sw / hw：渲染该赛道的路线/日程/资源库（+sw 的考核与术语）。
+ * 培训中心逻辑（v0.5 单页双赛道版）
+ * 培训页只有 training.html 一个入口：软件赛道与硬件赛道都是页内板块。
+ *  - 页面级：当前培训速览、全站统计与讲义中心（#currentBar / #globalStats / #docs）；
+ *  - 赛道级：每个 <div data-track-block="sw|hw"> 内渲染该赛道的
+ *    学习路线 / 培训日程 / 资源库（块内用 data-role 定位，id 保持唯一）。
  * 数据来自 data/training-data.js（TRACKS / DOCS / GLOSSARY / EXAMS / CURRENT / EXAM_ROUND）。
  * 交互：分类筛选 / 搜索 / 学习打卡（localStorage，键=赛道:稳定ID）。
  * 设计要点（继承旧版修复）：
@@ -45,7 +46,16 @@
     return type === 'site' ? '访问网站' : type === 'doc' ? '查看资料' : '观看视频';
   }
 
-  var TRACK = document.body.getAttribute('data-track') || 'hub';
+  /* ---- 赛道板块：training.html 上的 [data-track-block="sw|hw"] ---- */
+  var blocks = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-track-block]'), function (el) {
+    blocks[el.getAttribute('data-track-block')] = el;
+  });
+  var trackIds = Object.keys(blocks);
+  function inBlock(id, role) {
+    var b = blocks[id];
+    return b ? b.querySelector('[data-role="' + role + '"]') : null;
+  }
 
   /* ---- 打卡存储：键 = 赛道:稳定ID ---- */
   var store = {
@@ -54,7 +64,8 @@
     set: function (a) { localStorage.setItem(this.key, JSON.stringify(a)); }
   };
   var done = new Set(store.get());
-  var state = { cat: 'all', q: '' };
+  var states = {};
+  trackIds.forEach(function (id) { states[id] = { cat: 'all', q: '' }; });
 
   /* ---- 顶部统计（排除占位条目） ---- */
   function renderGlobalStats() {
@@ -90,10 +101,10 @@
   }
 
   /* ---- 学习路线 ---- */
-  function renderRoadmap() {
-    var box = $('#roadmap');
+  function renderRoadmap(trackId) {
+    var box = inBlock(trackId, 'roadmap');
     if (!box) return;
-    var t = TRACKS[TRACK];
+    var t = TRACKS[trackId];
     var steps = t.roadmap.map(function (s) {
       var inner = '<span class="num">' + s.num + '</span><b>' + s.title + '</b><span>' + s.sub + '</span>';
       return '<li>' + (s.anchor ? '<a href="#' + s.anchor + '">' + inner + '</a>' : '<div class="step">' + inner + '</div>') + '</li>';
@@ -110,10 +121,10 @@
   }
 
   /* ---- 培训日程 ---- */
-  function renderSchedule() {
-    var box = $('#schedule');
+  function renderSchedule(trackId) {
+    var box = inBlock(trackId, 'schedule');
     if (!box) return;
-    var t = TRACKS[TRACK];
+    var t = TRACKS[trackId];
     var rows = t.schedule.map(function (s) {
       var mats = (s.materials || []).map(function (m) {
         return '<a class="doc-link" href="' + m.u + '" target="_blank" rel="noopener">' + m.t + ' ↗</a>';
@@ -190,10 +201,10 @@
       '</button></div></article>';
   }
 
-  function renderSections() {
-    var box = $('#sections');
+  function renderSections(trackId) {
+    var box = inBlock(trackId, 'sections');
     if (!box) return;
-    var t = TRACKS[TRACK];
+    var t = TRACKS[trackId];
     box.innerHTML = t.cats.filter(function (c) { return !c.scope; }).map(function (cat) {
       return '<section class="cat-section' + (cat.featured ? ' featured' : '') + '" id="cat-' + cat.id + '" data-cat="' + cat.id + '"' +
         ' style="--ac:' + cat.color + ';--ac-soft:' + cat.soft + ';--ac-bd:' + cat.bd + ';--ac-sh:' + cat.sh + '">' +
@@ -208,10 +219,10 @@
     observeRv(box);
   }
 
-  function renderChips() {
-    var box = $('#chips');
+  function renderChips(trackId) {
+    var box = inBlock(trackId, 'chips');
     if (!box) return;
-    var t = TRACKS[TRACK];
+    var t = TRACKS[trackId];
     box.innerHTML = '<button class="chip on" data-cat="all" aria-pressed="true"><i></i>全部</button>' +
       t.cats.filter(function (c) { return !c.scope; }).map(function (c) {
         return '<button class="chip" data-cat="' + c.id + '" aria-pressed="false" style="--c:' + c.color + '"><i></i>' + c.name + '</button>';
@@ -219,11 +230,14 @@
   }
 
   /* ---- 筛选：只切换显隐，不重建 DOM ---- */
-  function applyFilter() {
+  function applyFilter(trackId) {
+    var block = blocks[trackId];
+    if (!block) return;
+    var state = states[trackId];
     var q = state.q.trim().toLowerCase();
-    var t = TRACKS[TRACK];
+    var t = TRACKS[trackId];
     var visible = 0;
-    document.querySelectorAll('#sections .cat-section').forEach(function (sec) {
+    block.querySelectorAll('[data-role="sections"] .cat-section').forEach(function (sec) {
       var catId = sec.dataset.cat;
       var shown = 0;
       sec.querySelectorAll('.vcard').forEach(function (card) {
@@ -240,16 +254,16 @@
       var prog = sec.querySelector('.prog');
       if (prog) prog.textContent = '已学 ' + dn + '/' + cat.items.length;
     });
-    var count = $('#count');
+    var count = inBlock(trackId, 'count');
     if (count) count.textContent = '共 ' + visible + ' 个资源';
-    var empty = $('#empty');
+    var empty = inBlock(trackId, 'empty');
     if (empty) empty.hidden = visible > 0;
-    var tp = $('#trackProg');
-    if (tp) tp.textContent = trackProgressText();
+    var tp = inBlock(trackId, 'trackProg');
+    if (tp) tp.textContent = trackProgressText(trackId);
   }
 
-  function trackProgressText() {
-    var t = TRACKS[TRACK];
+  function trackProgressText(trackId) {
+    var t = TRACKS[trackId];
     var total = 0, dn = 0;
     t.cats.forEach(function (c) {
       c.items.forEach(function (it) { total++; if (done.has(t.id + ':' + it.id)) dn++; });
@@ -339,57 +353,81 @@
     root.querySelectorAll('.rv:not(.in)').forEach(function (el) { io.observe(el); });
   }
 
-  /* ---- 事件绑定 ---- */
-  var chips = $('#chips');
-  if (chips) {
-    chips.addEventListener('click', function (e) {
-      var b = e.target.closest('.chip');
-      if (!b) return;
-      chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
-      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-      state.cat = b.dataset.cat;
-      applyFilter();
+  /* ---- 事件绑定（每个赛道板块各自绑定） ---- */
+  trackIds.forEach(function (trackId) {
+    var state = states[trackId];
+    var chips = inBlock(trackId, 'chips');
+    if (chips) {
+      chips.addEventListener('click', function (e) {
+        var b = e.target.closest('.chip');
+        if (!b) return;
+        chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+        state.cat = b.dataset.cat;
+        applyFilter(trackId);
+      });
+    }
+    var q = inBlock(trackId, 'q');
+    if (q) {
+      q.addEventListener('input', function () { state.q = q.value; applyFilter(trackId); });
+    }
+    var sections = inBlock(trackId, 'sections');
+    if (sections) {
+      /* 打卡：只更新单卡，不整页重渲染 */
+      sections.addEventListener('click', function (e) {
+        var b = e.target.closest('.btn-done');
+        if (!b) return;
+        var key = b.dataset.key;
+        var card = b.closest('.vcard');
+        if (done.has(key)) { done.delete(key); } else { done.add(key); }
+        store.set(Array.from(done));
+        card.classList.toggle('done', done.has(key));
+        b.setAttribute('aria-pressed', done.has(key) ? 'true' : 'false');
+        applyFilter(trackId);
+      });
+    }
+  });
+
+  /* 「/」键聚焦当前视口所在赛道板块的搜索框 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/') return;
+    var active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+    var mid = window.innerHeight / 2;
+    var best = null, bestDist = Infinity;
+    trackIds.forEach(function (trackId) {
+      var input = inBlock(trackId, 'q');
+      if (!input) return;
+      var r = blocks[trackId].getBoundingClientRect();
+      var dist = r.top > mid ? r.top - mid : (r.bottom < mid ? mid - r.bottom : 0);
+      if (dist < bestDist) { bestDist = dist; best = input; }
     });
-  }
-  var q = $('#q');
-  if (q) {
-    q.addEventListener('input', function (e) { state.q = e.target.value; applyFilter(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
-    });
-  }
-  var sections = $('#sections');
-  if (sections) {
-    /* 打卡：只更新单卡，不整页重渲染 */
-    sections.addEventListener('click', function (e) {
-      var b = e.target.closest('.btn-done');
-      if (!b) return;
-      var key = b.dataset.key;
-      var card = b.closest('.vcard');
-      if (done.has(key)) { done.delete(key); } else { done.add(key); }
-      store.set(Array.from(done));
-      card.classList.toggle('done', done.has(key));
-      b.setAttribute('aria-pressed', done.has(key) ? 'true' : 'false');
-      applyFilter();
-    });
-  }
+    if (best) { e.preventDefault(); best.focus(); }
+  });
 
   /* ---- 启动 ---- */
   renderCurrent();
   renderExamPlan();
   renderGlobalStats();
   renderDocs();
-  if (TRACK !== 'hub') {
-    renderRoadmap();
-    renderSchedule();
-    renderGloss();
-    renderExams();
-    renderChips();
-    renderSections();
-    applyFilter();
-    if (location.hash) {
-      var el = document.querySelector(location.hash);
-      if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
-    }
+  trackIds.forEach(function (trackId) {
+    renderRoadmap(trackId);
+    renderSchedule(trackId);
+    renderChips(trackId);
+    renderSections(trackId);
+    applyFilter(trackId);
+  });
+  renderGloss();
+  renderExams();
+
+  /* 旧链接兼容：?track=hw / ?track=sw 不再跳转，落在本页对应板块；
+     带 hash（如 ?track=hw#cat-basics）时按 hash 定位。 */
+  var trackParam = (location.search.match(/[?&]track=(hw|sw)\b/) || [])[1];
+  var target = location.hash ||
+    (trackParam === 'hw' ? '#hw-track' : trackParam === 'sw' ? '#roadmap' : '');
+  if (target) {
+    var el = document.querySelector(target);
+    /* 页面很长且 html 设了 scroll-behavior:smooth，加载时的深链直接落位（instant 跳过平滑滚动） */
+    if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 60);
   }
 })();
