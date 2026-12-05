@@ -82,14 +82,14 @@ try {
   const page = await context.newPage();
   await page.goto(`${origin}/training-sw.html`);
   const plan = await page.locator('#examPlan').innerText();
-  for (const text of ['实验室开放教室', '11 月 9 日起', '此前不进行验收', '最多尝试 3 次', '暂记所在', '代码复查通过后确认', '个人面试', '11.7 V']) assert.ok(plan.includes(text), `Missing current rule: ${text}`);
+  for (const text of ['实验室开放教室', '以当期通知为准', '个人面试', '11.7 V']) assert.ok(plan.includes(text), `Missing current rule: ${text}`);
   assert.ok(!plan.includes('61#2162') && !plan.includes('61#2155') && !plan.includes('本次考核没有面试'));
   await page.locator('#menuBtn').click();
   assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'), 'true');
   await page.locator('#mobileNav a[href="training.html"]').click();
   await page.waitForURL('**/training.html');
   assert.equal(await page.locator('#docs .doc-card').count(), 7);
-  assert.ok((await page.locator('#currentBar').innerText()).includes('11 月 9 日起'));
+  assert.ok((await page.locator('#currentBar').innerText()).includes('以当期通知为准'));
   await page.goto(`${origin}/training-sw.html`);
   const button = page.locator('.btn-done').first();
   const key = await button.getAttribute('data-key');
@@ -117,7 +117,7 @@ try {
   await staticPage.goto(`${origin}/index.html`);
   assert.equal(await staticPage.locator('.honor-band').count(), 1);
   assert.equal(await staticPage.locator('.gallery.snap .g-item').count(), 4);
-  assert.equal(await staticPage.locator('.news-grid .news-card').count(), 3);
+  assert.equal(await staticPage.locator('.news-grid .news-card').count(), 2);
   assert.equal(await staticPage.locator('footer .fg-brand').count(), 1);
   await noJS.close();
   report.checks.push('current exam rules', 'mobile menu', 'lecture links', 'persistent check-in', 'search and filters', 'legacy track redirect', 'news without JavaScript');

@@ -204,7 +204,7 @@ img{max-width:100%;display:block}
 .sec-head .tip{font-size:13px;color:var(--sub);max-width:560px}
 
 /* ============ 速达卡片（首页） ============ */
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .quick-card{
   position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 20px;border-radius:var(--radius);
   border:1px solid var(--line);background:var(--panel);transition:.25s;overflow:hidden;
