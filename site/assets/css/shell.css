@@ -1,5 +1,5 @@
 /* ================================================================
- * 顶部玻璃壳 + 背景层 + 动效（重构第一步）
+ * 顶部玻璃壳 + 背景层 + 动效（重构第一步；第二步扩到全部页面）
  * 参数照抄中转站 /data/new-api/branding/site-shell.css：
  *   玻璃 blur(18px) saturate(150%) + 1px 低透明描边 + inset 高光 + 大范围软阴影，圆角 16px
  *   曲线 cubic-bezier(.2,.7,.2,1)
@@ -81,6 +81,16 @@ html[data-shell] body :is(a,button,summary):focus-visible{
 }
 .jh-links a[aria-current="page"]:hover{background-color:rgba(255,255,255,.06)}
 
+/* 跨站入口（中转站）：放在站内五个入口之后的次级位置 */
+.jh-ext{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 4px 8px 18px;border-left:1px solid rgba(255,255,255,.14);
+  font-size:13px;color:rgba(236,242,250,.62);white-space:nowrap;
+  transition:color .16s ease;
+}
+.jh-ext:hover{color:#fff}
+.jh-ext span{font-size:11px;opacity:.7}
+
 /* 导航加载条：页面打开时跑一次（纯 CSS），站内跳转时由 shell.js 置 data-busy=true */
 .jh-nav::after{
   content:"";position:absolute;bottom:-1px;left:12px;right:12px;height:2px;border-radius:2px;
@@ -121,7 +131,7 @@ html[data-shell] body :is(a,button,summary):focus-visible{
 .jh-menu-panel a[aria-current="page"]{color:#fff;box-shadow:inset 2px 0 0 var(--accent-from)}
 
 @media (max-width:960px){
-  .jh-links,.jh-brand em{display:none}
+  .jh-links,.jh-brand em,.jh-ext{display:none}
   .jh-menu{display:block}
   .jh-nav{justify-content:space-between}
 }
@@ -129,6 +139,18 @@ html[data-shell] body :is(a,button,summary):focus-visible{
   html[data-shell]{--nav-top:12px;--nav-h:58px}
   .jh-nav{width:calc(100% - 24px);padding:0 6px 0 16px}
   .jh-brand img{height:24px}
+}
+
+/* ---------------- 壳下的吸顶层：让位给固定玻璃导航 ---------------- */
+html[data-shell] body .sub-nav{top:calc(var(--nav-top) + var(--nav-h) + 10px)}
+html[data-shell] body .toolbar{top:calc(var(--nav-top) + var(--nav-h) + 10px)}
+
+/* ---------------- 合并页的小节标题（动态页：荣誉 / 成果内部） ---------------- */
+html[data-shell] body .sub-head{
+  font-size:17px;letter-spacing:1px;color:#cfe3ff;margin:34px 2px 8px;
+}
+html[data-shell] body .sub-head + .tip{
+  font-size:13px;color:var(--mute);max-width:640px;margin:0 2px 14px;
 }
 
 /* ---------------- 内容区：实底，不叠玻璃 ---------------- */
@@ -230,6 +252,9 @@ html[data-parallax="js"] body :is(.jh-bg,.hero .hero-copy,.hero .hero-visual,.g-
   html[data-shell] body *::after{
     animation:none!important;transition:none!important;
   }
+  /* 下面两条规则自身带 !important，特异性高于上面的通配，需要单独关掉 */
+  html[data-shell] body .track-divider .td-car{animation:none!important;left:44%!important}
+  html[data-shell] body .jh-nav::after{animation:none!important;opacity:0!important}
   html[data-shell] body :is(.jh-bg,.hero .hero-copy,.hero .hero-visual,.g-item img,.bg-year){
     transform:none!important;opacity:1!important;
   }

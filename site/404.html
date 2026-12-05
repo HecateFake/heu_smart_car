@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-shell="lab">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,37 +7,40 @@
 <title>页面走丢了 · 济海追风智能汽车实验室</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/shell.css">
+<script src="assets/js/shell.js"></script>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">
-      <img src="assets/img/club-logo.svg" alt="济海追风标志">
-      <div class="brand-text"><strong>济海追风</strong><span>智能汽车实验室</span></div>
-    </a>
-    <nav class="topnav" aria-label="主导航">
-      <a href="index.html">首页</a>
-      <a href="about.html">关于</a>
-      <a href="news.html">动态</a>
-      <a href="honors.html">荣誉</a>
-      <a href="showcase.html">成果</a>
-      <a href="training.html">培训</a>
-      <a href="/wiki/">社团 Wiki</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-  </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
-    <a href="index.html">首页</a>
-    <a href="about.html">关于实验室</a>
-    <a href="news.html">新闻动态</a>
-    <a href="honors.html">获奖荣誉</a>
-    <a href="showcase.html">成果沉淀</a>
-    <a href="training.html">培训中心</a>
-    <a href="/wiki/">社团 Wiki</a>
+<!-- ================= 背景层（最慢的一层视差） ================= -->
+<div class="jh-bg" aria-hidden="true"><div class="jh-ribbon"><i></i><i></i><i></i></div></div>
+
+<!-- ================= 顶部玻璃壳 ================= -->
+<header class="jh-nav" data-busy="false">
+  <a class="jh-brand" href="/" aria-label="济海追风智能汽车实验室首页">
+    <img src="assets/img/club-logo.svg" alt="济海追风">
+    <em>智能汽车实验室</em>
+  </a>
+  <nav class="jh-links" aria-label="站内导航">
+    <a href="/">首页</a>
+    <a href="/about.html">关于</a>
+    <a href="/news.html">动态</a>
+    <a href="/training.html">培训</a>
+    <a href="/contest-watch.html">赛题追踪</a>
   </nav>
+  <a class="jh-ext" href="https://heusmartcar.xyz/">中转站<span aria-hidden="true">↗</span></a>
+  <details class="jh-menu">
+    <summary class="jh-menu-toggle" aria-label="打开导航菜单" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <nav class="jh-menu-panel" aria-label="移动导航">
+      <a href="/">首页</a>
+      <a href="/about.html">关于</a>
+      <a href="/news.html">动态</a>
+      <a href="/training.html">培训</a>
+      <a href="/contest-watch.html">赛题追踪</a>
+      <a href="https://heusmartcar.xyz/">中转站 ↗</a>
+    </nav>
+  </details>
 </header>
 
 <main class="err-wrap">
@@ -45,8 +48,8 @@
   <h1 style="font-size:26px;border:none;padding:0">这个页面驶出了赛道</h1>
   <p>你要找的页面不存在或已移动。回到主道继续跑：</p>
   <div class="err-actions">
-    <a class="btn btn-primary" href="index.html">回首页</a>
-    <a class="btn btn-ghost" href="training.html">培训中心</a>
+    <a class="btn btn-primary" href="/">回首页</a>
+    <a class="btn btn-ghost" href="/training.html">培训中心</a>
   </div>
 </main>
 
