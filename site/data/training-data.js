@@ -27,12 +27,12 @@ var TRACKS = {
     roadmapCols: 'cols4',
     raceCta: { href: 'showcase.html#cat-race', title: '想跑智能车？直通竞赛专区', sub: '赛规解析 · 组别介绍 · 往届国赛视频 —— 先看懂比赛，再决定怎么上车' },
     schedule: [
-      { name: '第一次培训', topic: '硬件入门与工具使用', date: '以当期通知为准', owner: '硬件培训负责人', status: 'done', statusText: '已收官',
+      { name: '第一次培训', topic: '硬件入门与工具使用', date: '9 月 23 日', owner: '硬件培训负责人', status: 'done', statusText: '已收官',
         materials: [
           { t: '讲义', u: 'assets/docs/hw-training-1.pdf' },
           { t: '回放', u: 'https://www.bilibili.com/video/BV1cWaM6rEo8' }
         ] },
-      { name: '第二次培训', topic: '稳压模块（原理 · 选型 · PCB · 测试）', date: '以当期通知为准', owner: '硬件培训负责人', status: 'done', statusText: '讲义已上线',
+      { name: '第二次培训', topic: '稳压模块（原理 · 选型 · PCB · 测试）', date: '原定验收 10 月 30–31 日', owner: '硬件培训负责人', status: 'done', statusText: '讲义已上线',
         materials: [
           { t: '讲义', u: 'assets/docs/hw-training-2.html' },
           { t: '回放', u: 'https://www.bilibili.com/video/BV1nvpC6mEt9' }
@@ -163,21 +163,21 @@ var TRACKS = {
     roadmapCols: 'cols4',
     raceCta: null,
     schedule: [
-      { name: '第一次培训', topic: '嵌入式软件开发入门', date: '以当期通知为准', owner: '软件培训负责人', status: 'done', statusText: '已收官',
+      { name: '第一次培训', topic: '嵌入式软件开发入门', date: '9 月 23 日', owner: '软件培训负责人', status: 'done', statusText: '已收官',
         materials: [
           { t: '讲义', u: 'assets/docs/sw-training-1.pdf' },
           { t: '回放', u: 'https://www.bilibili.com/video/BV1CzaT6rEvj' }
         ],
-        exam: '呼吸灯（基础）/ 呼吸闪烁交替（提高）· 考核周期以当期通知为准' },
-      { name: '第二次培训', topic: '持久化菜单与姿态解算', date: '以当期通知为准', owner: '软件培训负责人', status: 'done', statusText: '考核期已结束',
+        exam: '呼吸灯（基础）/ 呼吸闪烁交替（提高）· 考核周期 1 周' },
+      { name: '第二次培训', topic: '持久化菜单与姿态解算', date: '10 月 15 日起 · 开放至 10 月 27 日', owner: '软件培训负责人', status: 'done', statusText: '考核期已结束',
         materials: [
           { t: '菜单讲义', u: 'assets/docs/sw-training-2-menu.html' },
           { t: '姿态课件', u: 'assets/docs/sw-training-2-imu.html' },
           { t: '菜单回放', u: 'https://www.bilibili.com/video/BV1p5p26fEhs' },
           { t: '姿态回放', u: 'https://www.bilibili.com/video/BV1FSJk6BEx8' }
         ],
-        exam: '菜单 + 姿态解算 · 考核周期以当期通知为准' },
-      { name: '第三次培训', topic: '电机闭环控制（增量式 PI）', date: '以当期通知为准', owner: '软件培训负责人', status: 'done', statusText: '考核期已结束',
+        exam: '菜单 + 姿态解算 · 考核周期 2 周（10-15 ~ 10-27）' },
+      { name: '第三次培训', topic: '电机闭环控制（增量式 PI）', date: '考核 10 月 29 日–11 月 3 日', owner: '软件培训负责人', status: 'done', statusText: '考核期已结束',
         materials: [
           { t: '交互课件', u: 'assets/docs/sw-training-3.html' },
           { t: 'PDF', u: 'assets/docs/sw-training-3.pdf' },
@@ -441,7 +441,7 @@ var EXAMS = [
     ],
     bonus: '用定时器硬件 PWM 实现者，验收时予以加分肯定。',
     ref: '例程：E01_gpio_demo（软件方式）/ E04_pwm_demo（硬件 PWM）',
-    owner: '软件培训负责人', period: '考核周期以当期通知为准', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 1 周', status: 'done'
   },
   {
     session: '软件 · 第一次培训', title: '提高任务：呼吸与闪烁交替',
@@ -452,7 +452,7 @@ var EXAMS = [
     ],
     bonus: null,
     ref: '例程：E01_gpio_demo（闪烁）＋ E04_pwm_demo（呼吸）组合',
-    owner: '软件培训负责人', period: '考核周期以当期通知为准', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 1 周', status: 'done'
   },
   {
     session: '软件 · 第二次培训', title: '基础任务：持久化菜单',
@@ -468,7 +468,7 @@ var EXAMS = [
     ],
     bonus: null,
     ref: '讲义：软件第二次培训 · 持久化菜单',
-    owner: '软件培训负责人', period: '考核周期以当期通知为准', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 2 周（10-15 ~ 10-27）', status: 'done'
   },
   {
     session: '软件 · 第二次培训', title: '基础任务：姿态解算',
@@ -485,7 +485,7 @@ var EXAMS = [
     ],
     bonus: null,
     ref: '课件：软件第二次培训 · 陀螺仪与姿态解算（含交互演示）',
-    owner: '软件培训负责人', period: '考核周期以当期通知为准', status: 'done'
+    owner: '软件培训负责人', period: '考核周期 2 周（10-15 ~ 10-27）', status: 'done'
   },
   {
     "session": "软件 · 第三次培训",
@@ -497,12 +497,13 @@ var EXAMS = [
       "500 ms 内收敛至 50±5 计数/5 ms，随后 500 ms 保持；目标、实际、PWM 三路波形同屏。"
     ],
     "checkpoints": [
+      "原开放期：10 月 29 日至 11 月 3 日。",
       "本轮考核期已结束；本卡保留任务供复习，不作为当前验收安排。"
     ],
     "bonus": null,
     "ref": "讲义：软件第三次培训 · 电机闭环控制",
     "owner": "软件培训负责人",
-    "period": "考核周期以当期通知为准",
+    "period": "10 月 29 日–11 月 3 日",
     "status": "done"
   },
   {
