@@ -11,6 +11,7 @@ const update = row => {
 };
 let catalog = [], picked = null, recordNumber = null, pane = "content", data = null, view = null;
 let epoch = 0, syncing = false, signature, renderedId = null;
+let booted = false; // 首次目录同步结束前不显示空状态，避免默认选中前闪现提示
 async function request(path) {
   const publicFeed = document.getElementById("contest-watch-app").hasAttribute("data-public-feed");
   const [,id,,version] = path.split("/");
@@ -33,6 +34,11 @@ function link(text,className) {
   const node = make("button",className,text);
   node.type = "button";
   return node;
+}
+function pickDefault() {
+  // 目录就绪后如果还没选中任何资料，默认打开总规则（category 为 overview），没有就退到第一条。
+  if (picked !== null || !catalog.length) return;
+  picked = (catalog.find(item => item.category === "overview") || catalog[0]).id;
 }
 function showDirectory() {
   const root = $("directory");
@@ -59,7 +65,7 @@ function showHistory() {
   root.replaceChildren();
   const list = data?.versions || [];
   $("history-stat").textContent = list.length + " 条";
-  if (!list.length) root.append(make("p","blank","选择资料后可查看更新记录。"));
+  if (!list.length && booted) root.append(make("p","blank","选择资料后可查看更新记录。"));
   for (const item of list) {
     const active = view?.version === item.version;
     const node = link(null,"revision" + (active ? " selected" : ""));
@@ -80,7 +86,7 @@ function showHistory() {
   }
 }
 function render() {
-  $("visitor-welcome").hidden = Boolean(data);
+  $("visitor-welcome").hidden = !booted || Boolean(data);
   $("visitor-detail").hidden = !data;
   $("content-tab").setAttribute("aria-pressed",String(pane === "content"));
   $("diff-tab").setAttribute("aria-pressed",String(pane === "diff"));
@@ -145,8 +151,9 @@ async function sync() {
       signature = nextSignature;
       if (picked !== null && !catalog.some(item => item.id === picked)) {
         ++epoch; picked = null; data = null; view = null; recordNumber = null; renderedId = null;
-        render();
       }
+      pickDefault();
+      if (!data && !catalog.length) render();
       showDirectory();
     }
     const next = catalog.find(item => item.id === picked)?.version;
@@ -156,10 +163,12 @@ async function sync() {
     setStatus("暂时无法同步，保留当前画面并稍后重试。");
   } finally {
     syncing = false;
+    if (!booted) { booted = true; if (!data) render(); }
   }
 }
 $("content-tab").addEventListener("click",() => { if (pane !== "content") { pane = "content"; void load(false); } });
 $("diff-tab").addEventListener("click",() => { if (pane !== "diff") { pane = "diff"; void load(false); } });
+$("visitor-welcome").hidden = true;
 showHistory();
 void sync();
 setInterval(() => { if (!document.hidden) void sync(); },60000);
